@@ -1,0 +1,19 @@
+html, body {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* User-entered free text (titles, descriptions, URLs) has no guaranteed
+   spaces to wrap on — without this, one long unbroken token forces the
+   whole page wider than the viewport instead of wrapping. */
+body {
+  overflow-wrap: anywhere;
+}
+
+/* Tables scroll horizontally within TableContainer instead of wrapping —
+   without this reset, short header/cell words get fractured letter-by-letter
+   as columns get squeezed on narrow screens. */
+.MuiTableContainer-root {
+  overflow-wrap: normal;
+}

@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "innovation": "Innovation",
+    "technical": "Technical quality",
+    "presentation": "Presentation quality",
+    "pertinence": "Solution pertinence"
+  },
+  "list": {
+    "title": "Evaluations",
+    "evaluate": "Evaluate",
+    "hackathonFilter": "Hackathon",
+    "teamFilter": "Team",
+    "table": {
+      "hackathon": "Hackathon",
+      "team": "Team",
+      "mentor": "Mentor"
+    }
+  },
+  "detail": {
+    "title": "Evaluation #{{id}}",
+    "evaluatedBy": "— evaluated by {{mentorName}}",
+    "viewSubmission": "View submission",
+    "deleted": "Evaluation deleted.",
+    "deleteDialog": {
+      "title": "Delete evaluation",
+      "description": "This will permanently delete this evaluation. Continue?"
+    }
+  },
+  "form": {
+    "title": "Evaluate a submission",
+    "submission": "Submission",
+    "hackathonNotClosed": "This submission's hackathon hasn't ended yet — evaluations open once it's closed.",
+    "alreadyEvaluated": "You've already evaluated this submission.",
+    "scoreLabel": "{{label}} (0-10)",
+    "submit": "Submit evaluation",
+    "submitted": "Evaluation submitted."
+  }
+}

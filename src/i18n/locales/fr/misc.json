@@ -1,0 +1,9 @@
+{
+  "forbidden": {
+    "title": "403 — Vous n'avez pas accès à cette page"
+  },
+  "notFound": {
+    "title": "Page introuvable"
+  },
+  "goHome": "Retour à l'accueil"
+}

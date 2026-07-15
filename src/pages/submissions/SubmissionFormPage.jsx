@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link as RouterLink } from 'react-router-dom'
+import { Trans, useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -21,6 +22,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 const emptyForm = { teamId: '', hackathonId: '', title: '', description: '', url: '' }
 
 export default function SubmissionFormPage() {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const navigate = useNavigate()
   const { showSuccess } = useSnackbar()
@@ -47,8 +49,13 @@ export default function SubmissionFormPage() {
   if (!ledTeams || ledTeams.length === 0) {
     return (
       <Typography color="text.secondary">
-        You must be leading a team to submit a project. <Link component={RouterLink} to="/teams">Browse teams</Link> or{' '}
-        <Link component={RouterLink} to="/teams/new">create one</Link>.
+        <Trans
+          i18nKey="submissions.form.mustLeadTeamPrompt"
+          components={{
+            teamsLink: <Link component={RouterLink} to="/teams" />,
+            newTeamLink: <Link component={RouterLink} to="/teams/new" />,
+          }}
+        />
       </Typography>
     )
   }
@@ -86,7 +93,7 @@ export default function SubmissionFormPage() {
         teamId: form.teamId,
         hackathonId: form.hackathonId,
       })
-      showSuccess('Submission created.')
+      showSuccess(t('submissions.form.created'))
       navigate(`/submissions/${result.id}`)
     } catch (err) {
       setError(err)
@@ -99,13 +106,13 @@ export default function SubmissionFormPage() {
   return (
     <Box maxWidth={600} mx="auto">
       <Typography variant="h4" gutterBottom>
-        Submit a project
+        {t('submissions.form.title')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
           select
-          label="Team"
+          label={t('submissions.form.team')}
           name="teamId"
           value={form.teamId}
           onChange={handleChange}
@@ -113,15 +120,15 @@ export default function SubmissionFormPage() {
           helperText={fieldErrors.teamId}
           required
         >
-          {ledTeams.map((t) => (
-            <MenuItem key={t.id} value={t.id}>
-              {t.name}
+          {ledTeams.map((team) => (
+            <MenuItem key={team.id} value={team.id}>
+              {team.name}
             </MenuItem>
           ))}
         </TextField>
         <TextField
           select
-          label="Hackathon"
+          label={t('submissions.form.hackathon')}
           name="hackathonId"
           value={form.hackathonId}
           onChange={handleChange}
@@ -136,15 +143,11 @@ export default function SubmissionFormPage() {
           ))}
         </TextField>
 
-        {alreadySubmitted && (
-          <ErrorAlert error="Your team has already submitted a project for this hackathon." />
-        )}
-        {deadlinePassed && !alreadySubmitted && (
-          <ErrorAlert error="The submission deadline for this hackathon has passed." />
-        )}
+        {alreadySubmitted && <ErrorAlert error={t('submissions.form.alreadySubmitted')} />}
+        {deadlinePassed && !alreadySubmitted && <ErrorAlert error={t('submissions.form.deadlinePassed')} />}
 
         <TextField
-          label="Title"
+          label={t('submissions.form.submissionTitle')}
           name="title"
           value={form.title}
           onChange={handleChange}
@@ -153,7 +156,7 @@ export default function SubmissionFormPage() {
           required
         />
         <TextField
-          label="Description"
+          label={t('submissions.form.description')}
           name="description"
           value={form.description}
           onChange={handleChange}
@@ -164,13 +167,13 @@ export default function SubmissionFormPage() {
           required
         />
         <TextField
-          label="URL"
+          label={t('submissions.form.url')}
           name="url"
           value={form.url}
           onChange={handleChange}
           error={!!fieldErrors.url}
           helperText={fieldErrors.url}
-          placeholder="https://github.com/your-team/project"
+          placeholder={t('submissions.form.urlPlaceholder')}
           required
         />
         <Button
@@ -179,7 +182,7 @@ export default function SubmissionFormPage() {
           disabled={submitting || alreadySubmitted || deadlinePassed}
           startIcon={<UploadFileIcon />}
         >
-          Submit
+          {t('submissions.form.submit')}
         </Button>
       </Box>
     </Box>

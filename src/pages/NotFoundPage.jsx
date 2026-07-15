@@ -1,15 +1,17 @@
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 
 export default function NotFoundPage() {
+  const { t } = useTranslation()
   return (
     <div>
       <Typography variant="h4" gutterBottom>
-        Page not found
+        {t('misc.notFound.title')}
       </Typography>
       <Button component={RouterLink} to="/" variant="contained">
-        Go home
+        {t('misc.goHome')}
       </Button>
     </div>
   )

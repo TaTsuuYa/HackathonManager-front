@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardActions from '@mui/material/CardActions'
@@ -9,6 +10,7 @@ import Box from './Box'
 import GroupsIcon from '@mui/icons-material/Groups'
 
 export default function TeamCard({ team }) {
+  const { t } = useTranslation()
   return (
     <Card>
       <CardContent>
@@ -17,13 +19,13 @@ export default function TeamCard({ team }) {
           {team.description}
         </Typography>
         <Box display="flex" justifyContent="space-between" alignItems="center">
-          <Typography variant="body2">Led by {team.leaderDisplayName}</Typography>
+          <Typography variant="body2">{t('teams.card.ledBy', { name: team.leaderDisplayName })}</Typography>
           <Chip size="small" icon={<GroupsIcon />} label={team.members?.length ?? 0} />
         </Box>
       </CardContent>
       <CardActions>
         <Button component={RouterLink} to={`/teams/${team.id}`} size="small">
-          View team
+          {t('teams.card.viewTeam')}
         </Button>
       </CardActions>
     </Card>

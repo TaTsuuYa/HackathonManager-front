@@ -1,0 +1,11 @@
+{
+  "title": "Compte",
+  "summary": "{{displayName}} ({{username}}) — {{role}}",
+  "changePassword": "Changer le mot de passe",
+  "currentPassword": "Mot de passe actuel",
+  "newPassword": "Nouveau mot de passe",
+  "confirmNewPassword": "Confirmer le nouveau mot de passe",
+  "submit": "Changer le mot de passe",
+  "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
+  "passwordChanged": "Mot de passe modifié avec succès."
+}

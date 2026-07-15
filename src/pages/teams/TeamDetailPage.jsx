@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
@@ -26,6 +27,7 @@ import LogoutIcon from '@mui/icons-material/Logout'
 import PersonRemoveIcon from '@mui/icons-material/PersonRemove'
 
 export default function TeamDetailPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
   const { user, isAuthenticated } = useAuth()
@@ -50,7 +52,7 @@ export default function TeamDetailPage() {
   async function handleJoin() {
     try {
       await joinTeam(team.id)
-      showSuccess('You joined the team.')
+      showSuccess(t('teams.detail.joined'))
       refetch()
     } catch (err) {
       showError(err.message)
@@ -69,7 +71,7 @@ export default function TeamDetailPage() {
     setConfirmLeave(false)
     try {
       await leaveTeam(team.id)
-      showSuccess('You left the team.')
+      showSuccess(t('teams.detail.left'))
       refetch()
     } catch (err) {
       showError(err.message)
@@ -81,7 +83,7 @@ export default function TeamDetailPage() {
     setKickTarget(null)
     try {
       await kickMember(team.id, target.id)
-      showSuccess(`${target.displayName} removed from the team.`)
+      showSuccess(t('teams.detail.memberRemoved', { displayName: target.displayName }))
       refetch()
     } catch (err) {
       showError(err.message)
@@ -91,7 +93,7 @@ export default function TeamDetailPage() {
   async function handleDelete() {
     try {
       await deleteTeam(team.id)
-      showSuccess('Team deleted.')
+      showSuccess(t('teams.detail.deleted'))
       navigate('/teams')
     } catch (err) {
       showError(err.message)
@@ -117,7 +119,7 @@ export default function TeamDetailPage() {
                 variant="outlined"
                 startIcon={<EditIcon />}
               >
-                Edit
+                {t('common.edit')}
               </Button>
               <Button
                 color="error"
@@ -125,20 +127,20 @@ export default function TeamDetailPage() {
                 onClick={() => setConfirmDelete(true)}
                 startIcon={<DeleteIcon />}
               >
-                Delete
+                {t('common.delete')}
               </Button>
             </>
           )}
           {isAuthenticated &&
             (isMember ? (
               <Button variant="outlined" onClick={handleLeaveClick} startIcon={<LogoutIcon />}>
-                Leave
+                {t('teams.detail.leave')}
               </Button>
             ) : (
               !isAdmin &&
               !isMentor && (
                 <Button variant="contained" onClick={handleJoin} startIcon={<GroupAddIcon />}>
-                  Join
+                  {t('teams.detail.join')}
                 </Button>
               )
             ))}
@@ -146,7 +148,7 @@ export default function TeamDetailPage() {
       </Box>
 
       <Typography variant="h6" gutterBottom>
-        Leader
+        {t('teams.detail.leader')}
       </Typography>
       <Card sx={{ mb: 3, borderLeft: 4, borderColor: 'primary.main' }}>
         <CardContent>
@@ -157,16 +159,16 @@ export default function TeamDetailPage() {
             <Typography variant="subtitle1" sx={{ flexGrow: 1 }}>
               {leaderMember?.displayName ?? team.leaderDisplayName}
             </Typography>
-            <Chip size="small" color="primary" label="Leader" />
+            <Chip size="small" color="primary" label={t('teams.detail.leaderChip')} />
           </Box>
         </CardContent>
       </Card>
 
       <Typography variant="h6" gutterBottom>
-        Members
+        {t('teams.detail.members')}
       </Typography>
       {otherMembers.length === 0 && (
-        <Typography color="text.secondary">No other members yet.</Typography>
+        <Typography color="text.secondary">{t('teams.detail.noOtherMembers')}</Typography>
       )}
       <Grid container spacing={2}>
         {otherMembers.map((m) => (
@@ -178,19 +180,19 @@ export default function TeamDetailPage() {
                   <Typography variant="subtitle1" sx={{ flexGrow: 1 }}>
                     {m.displayName}
                   </Typography>
-                  <Chip size="small" label="Member" />
+                  <Chip size="small" label={t('teams.detail.memberChip')} />
                 </Box>
               </CardContent>
               {isLeader && (
                 <CardActions>
-                  <Tooltip title="Remove from team">
+                  <Tooltip title={t('teams.detail.removeFromTeam')}>
                     <Button
                       size="small"
                       color="error"
                       onClick={() => setKickTarget(m)}
                       startIcon={<PersonRemoveIcon fontSize="small" />}
                     >
-                      Kick
+                      {t('teams.detail.kick')}
                     </Button>
                   </Tooltip>
                 </CardActions>
@@ -202,9 +204,9 @@ export default function TeamDetailPage() {
 
       <ConfirmDialog
         open={confirmLeave}
-        title="Leave team"
-        description="Are you sure you want to leave this team?"
-        confirmLabel="Leave"
+        title={t('teams.detail.leaveDialog.title')}
+        description={t('teams.detail.leaveDialog.description')}
+        confirmLabel={t('teams.detail.leave')}
         confirmColor="warning"
         onConfirm={handleLeaveConfirm}
         onClose={() => setConfirmLeave(false)}
@@ -212,9 +214,9 @@ export default function TeamDetailPage() {
 
       <ConfirmDialog
         open={!!kickTarget}
-        title="Remove member"
-        description={`Remove ${kickTarget?.displayName} from this team?`}
-        confirmLabel="Remove"
+        title={t('teams.detail.kickDialog.title')}
+        description={t('teams.detail.kickDialog.description', { displayName: kickTarget?.displayName })}
+        confirmLabel={t('teams.detail.kick')}
         confirmColor="error"
         onConfirm={handleKickConfirm}
         onClose={() => setKickTarget(null)}
@@ -222,9 +224,9 @@ export default function TeamDetailPage() {
 
       <ConfirmDialog
         open={confirmDelete}
-        title="Delete team"
-        description="This will permanently delete this team. Continue?"
-        confirmLabel="Delete"
+        title={t('teams.detail.deleteDialog.title')}
+        description={t('teams.detail.deleteDialog.description')}
+        confirmLabel={t('common.delete')}
         confirmColor="error"
         onConfirm={handleDelete}
         onClose={() => setConfirmDelete(false)}

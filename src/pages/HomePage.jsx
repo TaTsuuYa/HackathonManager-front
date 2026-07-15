@@ -1,4 +1,5 @@
 import { Link as RouterLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Typography from "@mui/material/Typography";
 import Grid from "@mui/material/Grid";
 import Divider from "@mui/material/Divider";
@@ -19,6 +20,7 @@ import HackathonCard from "../components/HackathonCard";
 import TeamCard from "../components/TeamCard";
 
 export default function HomePage() {
+  const { t } = useTranslation();
   const { user, isAuthenticated } = useAuth();
   const isMentor = user?.role === RoleNames.Mentor;
   const isAdmin = user?.role === RoleNames.Admin;
@@ -34,7 +36,7 @@ export default function HomePage() {
     { MemberId: user?.id },
     isParticipant,
   );
-  const myTeamIds = new Set((myTeams ?? []).map((t) => t.id));
+  const myTeamIds = new Set((myTeams ?? []).map((team) => team.id));
 
   // PageSize: 100 (the API max) since these cross-reference the *complete*
   // set client-side rather than a single page of results.
@@ -67,11 +69,11 @@ export default function HomePage() {
   return (
     <div>
       <Typography variant="h3" gutterBottom>
-        Hackathon Manager
+        {t("home.brand")}
       </Typography>
       {!isAdmin && !isMentor && (
         <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          Discover upcoming hackathons, form a team, and submit your project.
+          {t("home.tagline")}
         </Typography>
       )}
 
@@ -80,31 +82,31 @@ export default function HomePage() {
           {isParticipant && (
             <>
               <Typography variant="h5" gutterBottom>
-                Your teams
+                {t("home.yourTeams")}
               </Typography>
               {myTeamsLoading && <CardGridSkeleton count={3} />}
               {!myTeamsLoading && myTeams?.length === 0 && (
                 <Typography color="text.secondary" sx={{ mb: 3 }}>
-                  You're not part of any teams yet.
+                  {t("home.noTeamsYet")}
                 </Typography>
               )}
               {!myTeamsLoading && myTeams?.length > 0 && (
                 <Grid container spacing={2} sx={{ mb: 4 }}>
-                  {myTeams.map((t) => (
-                    <Grid key={t.id} size={{ xs: 12, sm: 6, md: 4 }}>
-                      <TeamCard team={t} />
+                  {myTeams.map((team) => (
+                    <Grid key={team.id} size={{ xs: 12, sm: 6, md: 4 }}>
+                      <TeamCard team={team} />
                     </Grid>
                   ))}
                 </Grid>
               )}
 
               <Typography variant="h5" gutterBottom>
-                Your team's submissions
+                {t("home.yourSubmissions")}
               </Typography>
               {submissionsLoading && <LoadingSpinner />}
               {!submissionsLoading && mySubmissions.length === 0 && (
                 <Typography color="text.secondary" sx={{ mb: 3 }}>
-                  No submissions from your teams yet.
+                  {t("home.noSubmissionsYet")}
                 </Typography>
               )}
               {!submissionsLoading && mySubmissions.length > 0 && (
@@ -114,11 +116,14 @@ export default function HomePage() {
                       key={s.id}
                       secondaryAction={
                         <Button component={RouterLink} to={`/submissions/${s.id}`} size="small">
-                          View
+                          {t("common.view")}
                         </Button>
                       }
                     >
-                      <ListItemText primary={s.title} secondary={`Hackathon #${s.hackathonId}`} />
+                      <ListItemText
+                        primary={s.title}
+                        secondary={t("common.hackathonHash", { id: s.hackathonId })}
+                      />
                     </ListItem>
                   ))}
                 </List>
@@ -129,11 +134,11 @@ export default function HomePage() {
           {isMentor && (
             <>
               <Typography variant="h5" gutterBottom>
-                Awaiting your review
+                {t("home.awaitingYourReview")}
               </Typography>
               {awaitingReview.length === 0 && (
                 <Typography color="text.secondary" sx={{ mb: 3 }}>
-                  Nothing waiting on you right now.
+                  {t("home.nothingAwaitingReview")}
                 </Typography>
               )}
               {awaitingReview.length > 0 && (
@@ -143,11 +148,14 @@ export default function HomePage() {
                       key={s.id}
                       secondaryAction={
                         <Button component={RouterLink} to={`/submissions/${s.id}`} size="small">
-                          View
+                          {t("common.view")}
                         </Button>
                       }
                     >
-                      <ListItemText primary={s.title} secondary={`Team #${s.teamId}`} />
+                      <ListItemText
+                        primary={s.title}
+                        secondary={t("common.teamHash", { id: s.teamId })}
+                      />
                     </ListItem>
                   ))}
                 </List>
@@ -160,7 +168,7 @@ export default function HomePage() {
       )}
 
       <Typography variant="h5" gutterBottom>
-        Upcoming hackathons
+        {t("home.upcomingHackathons")}
       </Typography>
 
       {loading && <CardGridSkeleton />}
@@ -168,7 +176,7 @@ export default function HomePage() {
 
       {!loading && !error && hackathons?.length === 0 && (
         <Typography color="text.secondary">
-          No upcoming hackathons right now.
+          {t("home.noUpcomingHackathons")}
         </Typography>
       )}
 

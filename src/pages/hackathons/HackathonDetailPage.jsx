@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link as RouterLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Box from "../../components/Box";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
@@ -13,11 +14,8 @@ import { useHackathon } from "../../hooks/useHackathons";
 import { useSubmissions } from "../../hooks/useSubmissions";
 import { useAuth } from "../../context/AuthContext";
 import { deleteHackathon } from "../../api/hackathons";
-import {
-  HackathonStatusLabels,
-  HackathonStatusColors,
-  RoleNames,
-} from "../../utils/enums";
+import { HackathonStatusColors, RoleNames } from "../../utils/enums";
+import { formatDateTime } from "../../utils/formatDate";
 import LoadingSpinner from "../../components/LoadingSpinner";
 import ErrorAlert from "../../components/ErrorAlert";
 import ConfirmDialog from "../../components/ConfirmDialog";
@@ -28,6 +26,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 
 export default function HackathonDetailPage() {
+  const { t, i18n } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
@@ -49,7 +48,7 @@ export default function HackathonDetailPage() {
   async function handleDelete() {
     try {
       await deleteHackathon(id);
-      showSuccess("Hackathon deleted.");
+      showSuccess(t("hackathons.detail.deleted"));
       navigate("/hackathons");
     } catch (err) {
       showError(err.message);
@@ -71,7 +70,7 @@ export default function HackathonDetailPage() {
           <Typography variant="h4">{hackathon.theme}</Typography>
           <Chip
             sx={{ mt: 1 }}
-            label={HackathonStatusLabels[hackathon.status]}
+            label={t(`enums.hackathonStatus.${hackathon.status}`)}
             color={HackathonStatusColors[hackathon.status]}
           />
         </Box>
@@ -83,7 +82,7 @@ export default function HackathonDetailPage() {
               variant="outlined"
               startIcon={<EditIcon />}
             >
-              Edit
+              {t("common.edit")}
             </Button>
             <Button
               color="error"
@@ -91,16 +90,16 @@ export default function HackathonDetailPage() {
               onClick={() => setConfirmDelete(true)}
               startIcon={<DeleteIcon />}
             >
-              Delete
+              {t("common.delete")}
             </Button>
           </Box>
         )}
       </Box>
 
       <Typography variant="body2" color="text.secondary" gutterBottom>
-        {new Date(hackathon.startDate).toLocaleString()}
+        {formatDateTime(hackathon.startDate, i18n.language)}
         {" — "}
-        {new Date(hackathon.endDate).toLocaleString()}{" "}
+        {formatDateTime(hackathon.endDate, i18n.language)}{" "}
         <Link
           href={getCalendarUrl(hackathon)}
           target="_blank"
@@ -109,19 +108,19 @@ export default function HackathonDetailPage() {
           sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}
         >
           <CalendarMonthIcon fontSize="inherit" />
-          Open on Google Calendar
+          {t("hackathons.detail.openOnGoogleCalendar")}
         </Link>
       </Typography>
 
       <Typography variant="h6" sx={{ mt: 3 }}>
-        Rules
+        {t("hackathons.detail.rules")}
       </Typography>
       <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
         {hackathon.rules}
       </Typography>
 
       <Typography variant="h6" sx={{ mt: 3 }}>
-        Evaluation criteria
+        {t("hackathons.detail.evaluationCriteria")}
       </Typography>
       <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
         {hackathon.evaluationCriteria}
@@ -131,10 +130,10 @@ export default function HackathonDetailPage() {
         <>
           <Divider sx={{ my: 3 }} />
           <Typography variant="h6" gutterBottom>
-            Submissions
+            {t("hackathons.detail.submissions")}
           </Typography>
           {submissions?.length === 0 && (
-            <Typography color="text.secondary">No submissions yet.</Typography>
+            <Typography color="text.secondary">{t("hackathons.detail.noSubmissionsYet")}</Typography>
           )}
           <List>
             {submissions?.map((s) => (
@@ -146,13 +145,13 @@ export default function HackathonDetailPage() {
                     to={`/submissions/${s.id}`}
                     size="small"
                   >
-                    View
+                    {t("common.view")}
                   </Button>
                 }
               >
                 <ListItemText
                   primary={s.title}
-                  secondary={`Team #${s.teamId}`}
+                  secondary={t("common.teamHash", { id: s.teamId })}
                 />
               </ListItem>
             ))}
@@ -162,9 +161,9 @@ export default function HackathonDetailPage() {
 
       <ConfirmDialog
         open={confirmDelete}
-        title="Delete hackathon"
-        description="This will permanently delete this hackathon. Continue?"
-        confirmLabel="Delete"
+        title={t("hackathons.detail.deleteDialog.title")}
+        description={t("hackathons.detail.deleteDialog.description")}
+        confirmLabel={t("common.delete")}
         confirmColor="error"
         onConfirm={handleDelete}
         onClose={() => setConfirmDelete(false)}

@@ -1,0 +1,45 @@
+{
+  "list": {
+    "title": "Submissions",
+    "submit": "Submit",
+    "search": "Search",
+    "onlyMine": "Only my team's submissions",
+    "table": {
+      "title": "Title",
+      "team": "Team",
+      "hackathon": "Hackathon",
+      "url": "URL"
+    },
+    "noSubmissionsOnlyMine": "Your team hasn't submitted anything yet.",
+    "noSubmissionsSearch": "No submissions match your search."
+  },
+  "detail": {
+    "evaluate": "Evaluate",
+    "evaluationsTitle": "Evaluations",
+    "finalScore": "Final score: {{score}} / 10",
+    "notEvaluatedYet": "Not evaluated yet.",
+    "table": {
+      "mentor": "Mentor"
+    },
+    "average": "Average",
+    "deleted": "Submission deleted.",
+    "deleteDialog": {
+      "title": "Delete submission",
+      "description": "This will permanently delete this submission. Continue?"
+    }
+  },
+  "form": {
+    "title": "Submit a project",
+    "team": "Team",
+    "hackathon": "Hackathon",
+    "submissionTitle": "Title",
+    "description": "Description",
+    "url": "URL",
+    "urlPlaceholder": "https://github.com/your-team/project",
+    "submit": "Submit",
+    "created": "Submission created.",
+    "alreadySubmitted": "Your team has already submitted a project for this hackathon.",
+    "deadlinePassed": "The submission deadline for this hackathon has passed.",
+    "mustLeadTeamPrompt": "You must be leading a team to submit a project. <teamsLink>Browse teams</teamsLink> or <newTeamLink>create one</newTeamLink>."
+  }
+}

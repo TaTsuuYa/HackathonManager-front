@@ -1,0 +1,43 @@
+{
+  "list": {
+    "title": "Hackathons",
+    "newHackathon": "Nouveau hackathon",
+    "themeFilter": "Thème",
+    "statusFilter": "Statut",
+    "table": {
+      "theme": "Thème",
+      "status": "Statut",
+      "start": "Début",
+      "end": "Fin"
+    },
+    "noMatches": "Aucun hackathon ne correspond à vos filtres."
+  },
+  "detail": {
+    "openOnGoogleCalendar": "Ouvrir dans Google Agenda",
+    "rules": "Règles",
+    "evaluationCriteria": "Critères d'évaluation",
+    "submissions": "Soumissions",
+    "noSubmissionsYet": "Aucune soumission pour le moment.",
+    "deleted": "Hackathon supprimé.",
+    "deleteDialog": {
+      "title": "Supprimer le hackathon",
+      "description": "Cette action supprimera définitivement ce hackathon. Continuer ?"
+    }
+  },
+  "card": {
+    "viewDetails": "Voir les détails"
+  },
+  "form": {
+    "newTitle": "Nouveau hackathon",
+    "editTitle": "Modifier le hackathon",
+    "theme": "Thème",
+    "rules": "Règles",
+    "evaluationCriteria": "Critères d'évaluation",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "createSubmit": "Créer le hackathon",
+    "editSubmit": "Enregistrer les modifications",
+    "created": "Hackathon créé.",
+    "updated": "Hackathon mis à jour."
+  }
+}

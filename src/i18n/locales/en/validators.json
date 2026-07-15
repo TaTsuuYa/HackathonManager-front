@@ -1,0 +1,11 @@
+{
+  "required": "This field is required.",
+  "mustBeNumber": "Must be a number.",
+  "inRange": "Must be between {{min}} and {{max}}.",
+  "mustBeFutureDate": "Must be in the future.",
+  "mustBeAfterStartDate": "Must be after the start date.",
+  "mustBeValidUrl": "Must be a valid URL.",
+  "urlMustStartWithHttp": "URL must start with http or https.",
+  "urlMustHaveHost": "URL must have a host.",
+  "urlHostLooksInvalid": "URL host looks invalid."
+}

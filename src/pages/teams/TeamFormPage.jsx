@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -15,6 +16,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 const emptyForm = { name: '', description: '' }
 
 export default function TeamFormPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const isEdit = !!id
   const navigate = useNavigate()
@@ -55,7 +57,7 @@ export default function TeamFormPage() {
       const result = isEdit
         ? await updateTeam(id, { ...form, leaderId: team.leaderId })
         : await createTeam(form)
-      showSuccess(isEdit ? 'Team updated.' : 'Team created.')
+      showSuccess(isEdit ? t('teams.form.updated') : t('teams.form.created'))
       navigate(`/teams/${result.id}`)
     } catch (err) {
       setError(err)
@@ -70,12 +72,12 @@ export default function TeamFormPage() {
   return (
     <Box maxWidth={500} mx="auto">
       <Typography variant="h4" gutterBottom>
-        {isEdit ? 'Edit team' : 'New team'}
+        {isEdit ? t('teams.form.editTitle') : t('teams.form.newTitle')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
-          label="Name"
+          label={t('teams.form.name')}
           name="name"
           value={form.name}
           onChange={handleChange}
@@ -85,7 +87,7 @@ export default function TeamFormPage() {
           autoFocus
         />
         <TextField
-          label="Description"
+          label={t('teams.form.description')}
           name="description"
           value={form.description}
           onChange={handleChange}
@@ -96,7 +98,7 @@ export default function TeamFormPage() {
           required
         />
         <Button type="submit" variant="contained" disabled={submitting} startIcon={<SaveIcon />}>
-          {isEdit ? 'Save changes' : 'Create team'}
+          {isEdit ? t('teams.form.editSubmit') : t('teams.form.createSubmit')}
         </Button>
       </Box>
     </Box>

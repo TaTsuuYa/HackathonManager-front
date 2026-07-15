@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -27,6 +28,7 @@ import PaginationControls from '../../components/PaginationControls'
 import { useSnackbar } from '../../context/SnackbarContext'
 
 export default function UsersListPage() {
+  const { t } = useTranslation()
   const { showSuccess, showError } = useSnackbar()
   const { get, update } = useQueryParams()
   const name = get('name', '')
@@ -54,7 +56,7 @@ export default function UsersListPage() {
     setDeleteTarget(null)
     try {
       await deleteUser(target.id)
-      showSuccess(`${target.displayName} deleted.`)
+      showSuccess(t('users.list.deleted', { displayName: target.displayName }))
       refetch()
     } catch (err) {
       showError(err.message)
@@ -64,26 +66,31 @@ export default function UsersListPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Users</Typography>
+        <Typography variant="h4">{t('users.list.title')}</Typography>
         <Button component={RouterLink} to="/users/new" variant="contained" startIcon={<AddIcon />}>
-          New User
+          {t('users.list.newUser')}
         </Button>
       </Box>
 
       <Box display="flex" flexWrap="wrap" gap={2} mb={3}>
-        <TextField label="Name" value={name} onChange={(e) => handleNameChange(e.target.value)} size="small" />
+        <TextField
+          label={t('users.list.name')}
+          value={name}
+          onChange={(e) => handleNameChange(e.target.value)}
+          size="small"
+        />
         <TextField
           select
-          label="Role"
+          label={t('users.list.role')}
           value={role}
           onChange={(e) => handleRoleChange(e.target.value)}
           size="small"
           sx={{ minWidth: 150 }}
         >
-          <MenuItem value="">All</MenuItem>
+          <MenuItem value="">{t('common.all')}</MenuItem>
           {Object.values(RoleNames).map((r) => (
             <MenuItem key={r} value={r}>
-              {r}
+              {t(`enums.roles.${r}`)}
             </MenuItem>
           ))}
         </TextField>
@@ -95,9 +102,9 @@ export default function UsersListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Username</TableCell>
-              <TableCell>Display name</TableCell>
-              <TableCell>Role</TableCell>
+              <TableCell>{t('users.list.table.username')}</TableCell>
+              <TableCell>{t('users.list.table.displayName')}</TableCell>
+              <TableCell>{t('users.list.table.role')}</TableCell>
               <TableCell align="right" />
             </TableRow>
           </TableHead>
@@ -109,9 +116,9 @@ export default function UsersListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Username</TableCell>
-              <TableCell>Display name</TableCell>
-              <TableCell>Role</TableCell>
+              <TableCell>{t('users.list.table.username')}</TableCell>
+              <TableCell>{t('users.list.table.displayName')}</TableCell>
+              <TableCell>{t('users.list.table.role')}</TableCell>
               <TableCell align="right" />
             </TableRow>
           </TableHead>
@@ -120,7 +127,7 @@ export default function UsersListPage() {
               <TableRow key={u.id}>
                 <TableCell>{u.userName}</TableCell>
                 <TableCell>{u.displayName}</TableCell>
-                <TableCell>{u.role}</TableCell>
+                <TableCell>{t(`enums.roles.${u.role}`)}</TableCell>
                 <TableCell align="right">
                   <Button
                     component={RouterLink}
@@ -128,7 +135,7 @@ export default function UsersListPage() {
                     size="small"
                     startIcon={<EditIcon fontSize="small" />}
                   >
-                    Edit
+                    {t('common.edit')}
                   </Button>
                   <Button
                     size="small"
@@ -136,7 +143,7 @@ export default function UsersListPage() {
                     onClick={() => setDeleteTarget(u)}
                     startIcon={<DeleteIcon fontSize="small" />}
                   >
-                    Delete
+                    {t('common.delete')}
                   </Button>
                 </TableCell>
               </TableRow>
@@ -157,9 +164,9 @@ export default function UsersListPage() {
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title="Delete user"
-        description={`Permanently delete ${deleteTarget?.displayName}?`}
-        confirmLabel="Delete"
+        title={t('users.list.deleteDialog.title')}
+        description={t('users.list.deleteDialog.description', { displayName: deleteTarget?.displayName })}
+        confirmLabel={t('common.delete')}
         confirmColor="error"
         onConfirm={handleDeleteConfirm}
         onClose={() => setDeleteTarget(null)}

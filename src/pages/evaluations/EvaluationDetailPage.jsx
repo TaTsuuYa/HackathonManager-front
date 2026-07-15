@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
@@ -15,6 +16,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 import DeleteIcon from '@mui/icons-material/Delete'
 
 export default function EvaluationDetailPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -31,7 +33,7 @@ export default function EvaluationDetailPage() {
   async function handleDelete() {
     try {
       await deleteEvaluation(id)
-      showSuccess('Evaluation deleted.')
+      showSuccess(t('evaluations.detail.deleted'))
       navigate('/evaluations')
     } catch (err) {
       showError(err.message)
@@ -42,10 +44,10 @@ export default function EvaluationDetailPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="start" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Evaluation #{evaluation.id}</Typography>
+        <Typography variant="h4">{t('evaluations.detail.title', { id: evaluation.id })}</Typography>
         {canDelete && (
           <Button color="error" variant="outlined" onClick={() => setConfirmDelete(true)} startIcon={<DeleteIcon />}>
-            Delete
+            {t('common.delete')}
           </Button>
         )}
       </Box>
@@ -58,35 +60,35 @@ export default function EvaluationDetailPage() {
         <Link component={RouterLink} to={`/teams/${evaluation.teamId}`}>
           {evaluation.teamName}
         </Link>{' '}
-        — evaluated by {evaluation.mentorName}
+        {t('evaluations.detail.evaluatedBy', { mentorName: evaluation.mentorName })}
       </Typography>
 
       <Link component={RouterLink} to={`/submissions/${evaluation.submissionId}`} sx={{ display: 'inline-block', mt: 1, mb: 2 }}>
-        View submission
+        {t('evaluations.detail.viewSubmission')}
       </Link>
 
       <Grid container spacing={2} sx={{ mt: 1 }}>
         <Grid size={{ xs: 6, sm: 3 }}>
           <Typography variant="overline" color="text.secondary">
-            Innovation
+            {t('evaluations.criteria.innovation')}
           </Typography>
           <Typography variant="h5">{evaluation.innovationScore}</Typography>
         </Grid>
         <Grid size={{ xs: 6, sm: 3 }}>
           <Typography variant="overline" color="text.secondary">
-            Technical quality
+            {t('evaluations.criteria.technical')}
           </Typography>
           <Typography variant="h5">{evaluation.technicalQualityScore}</Typography>
         </Grid>
         <Grid size={{ xs: 6, sm: 3 }}>
           <Typography variant="overline" color="text.secondary">
-            Presentation
+            {t('evaluations.criteria.presentation')}
           </Typography>
           <Typography variant="h5">{evaluation.presentationQualityScore}</Typography>
         </Grid>
         <Grid size={{ xs: 6, sm: 3 }}>
           <Typography variant="overline" color="text.secondary">
-            Solution pertinence
+            {t('evaluations.criteria.pertinence')}
           </Typography>
           <Typography variant="h5">{evaluation.solutionPertinenceScore}</Typography>
         </Grid>
@@ -94,9 +96,9 @@ export default function EvaluationDetailPage() {
 
       <ConfirmDialog
         open={confirmDelete}
-        title="Delete evaluation"
-        description="This will permanently delete this evaluation. Continue?"
-        confirmLabel="Delete"
+        title={t('evaluations.detail.deleteDialog.title')}
+        description={t('evaluations.detail.deleteDialog.description')}
+        confirmLabel={t('common.delete')}
         confirmColor="error"
         onConfirm={handleDelete}
         onClose={() => setConfirmDelete(false)}

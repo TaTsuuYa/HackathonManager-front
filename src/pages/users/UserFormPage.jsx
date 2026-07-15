@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -18,6 +19,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 const emptyForm = { username: '', displayName: '', role: RoleNames.Participant, password: '' }
 
 export default function UserFormPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const isEdit = !!id
   const navigate = useNavigate()
@@ -72,7 +74,7 @@ export default function UserFormPage() {
       } else {
         await createUser(form)
       }
-      showSuccess(isEdit ? 'User updated.' : 'User created.')
+      showSuccess(isEdit ? t('users.form.updated') : t('users.form.created'))
       navigate('/users')
     } catch (err) {
       setError(err)
@@ -84,13 +86,13 @@ export default function UserFormPage() {
 
   async function handleResetPassword() {
     if (!newPassword) {
-      showError('Enter a new password first.')
+      showError(t('users.form.enterNewPasswordFirst'))
       return
     }
     try {
       await resetPassword(id, newPassword)
       setNewPassword('')
-      showSuccess('Password reset successfully.')
+      showSuccess(t('users.form.passwordResetSuccess'))
     } catch (err) {
       showError(err.message)
     }
@@ -101,12 +103,12 @@ export default function UserFormPage() {
   return (
     <Box maxWidth={500} mx="auto">
       <Typography variant="h4" gutterBottom>
-        {isEdit ? 'Edit user' : 'New user'}
+        {isEdit ? t('users.form.editTitle') : t('users.form.newTitle')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
-          label="Username"
+          label={t('users.form.username')}
           name="username"
           value={form.username}
           onChange={handleChange}
@@ -116,7 +118,7 @@ export default function UserFormPage() {
           required={!isEdit}
         />
         <TextField
-          label="Display name"
+          label={t('users.form.displayName')}
           name="displayName"
           value={form.displayName}
           onChange={handleChange}
@@ -126,7 +128,7 @@ export default function UserFormPage() {
         />
         <TextField
           select
-          label="Role"
+          label={t('users.form.role')}
           name="role"
           value={form.role}
           onChange={handleChange}
@@ -136,13 +138,13 @@ export default function UserFormPage() {
         >
           {Object.values(RoleNames).map((r) => (
             <MenuItem key={r} value={r}>
-              {r}
+              {t(`enums.roles.${r}`)}
             </MenuItem>
           ))}
         </TextField>
         {!isEdit && (
           <TextField
-            label="Password"
+            label={t('users.form.password')}
             name="password"
             type="password"
             value={form.password}
@@ -153,18 +155,18 @@ export default function UserFormPage() {
           />
         )}
         <Button type="submit" variant="contained" disabled={submitting} startIcon={<SaveIcon />}>
-          {isEdit ? 'Save changes' : 'Create user'}
+          {isEdit ? t('users.form.editSubmit') : t('users.form.createSubmit')}
         </Button>
       </Box>
 
       {isEdit && (
         <Box mt={4}>
           <Typography variant="h6" gutterBottom>
-            Reset password
+            {t('users.form.resetPassword')}
           </Typography>
           <Box display="flex" gap={2} alignItems="start">
             <TextField
-              label="New password"
+              label={t('users.form.newPassword')}
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
@@ -177,7 +179,7 @@ export default function UserFormPage() {
               startIcon={<LockResetIcon />}
               sx={{ flexShrink: 0 }}
             >
-              Reset
+              {t('users.form.resetSubmit')}
             </Button>
           </Box>
         </Box>

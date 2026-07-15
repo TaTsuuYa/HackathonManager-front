@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -19,6 +20,7 @@ import { useQueryParams } from '../../hooks/useQueryParams'
 import { useDebouncedValue } from '../../hooks/useDebouncedValue'
 import { usePagination } from '../../hooks/usePagination'
 import { HackathonStatus, HackathonStatusLabels, HackathonStatusColors, RoleNames } from '../../utils/enums'
+import { formatDate } from '../../utils/formatDate'
 import ErrorAlert from '../../components/ErrorAlert'
 import HackathonCard from '../../components/HackathonCard'
 import TableSkeleton from '../../components/TableSkeleton'
@@ -26,6 +28,7 @@ import CardGridSkeleton from '../../components/CardGridSkeleton'
 import PaginationControls from '../../components/PaginationControls'
 
 export default function HackathonsListPage() {
+  const { t, i18n } = useTranslation()
   const { user } = useAuth()
   const isAdmin = user?.role === RoleNames.Admin
   const isMentor = user?.role === RoleNames.Mentor
@@ -57,28 +60,33 @@ export default function HackathonsListPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Hackathons</Typography>
+        <Typography variant="h4">{t('hackathons.list.title')}</Typography>
         {isAdmin && (
           <Button component={RouterLink} to="/hackathons/new" variant="contained" startIcon={<AddIcon />}>
-            New Hackathon
+            {t('hackathons.list.newHackathon')}
           </Button>
         )}
       </Box>
 
       <Box display="flex" flexWrap="wrap" gap={2} mb={3}>
-        <TextField label="Theme" value={theme} onChange={(e) => handleThemeChange(e.target.value)} size="small" />
+        <TextField
+          label={t('hackathons.list.themeFilter')}
+          value={theme}
+          onChange={(e) => handleThemeChange(e.target.value)}
+          size="small"
+        />
         <TextField
           select
-          label="Status"
+          label={t('hackathons.list.statusFilter')}
           value={status}
           onChange={(e) => handleStatusChange(e.target.value)}
           size="small"
           sx={{ minWidth: 150 }}
         >
-          <MenuItem value="">All</MenuItem>
-          {Object.entries(HackathonStatusLabels).map(([value, label]) => (
+          <MenuItem value="">{t('common.all')}</MenuItem>
+          {Object.keys(HackathonStatusLabels).map((value) => (
             <MenuItem key={value} value={value}>
-              {label}
+              {t(`enums.hackathonStatus.${value}`)}
             </MenuItem>
           ))}
         </TextField>
@@ -90,10 +98,10 @@ export default function HackathonsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Theme</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Start</TableCell>
-              <TableCell>End</TableCell>
+              <TableCell>{t('hackathons.list.table.theme')}</TableCell>
+              <TableCell>{t('hackathons.list.table.status')}</TableCell>
+              <TableCell>{t('hackathons.list.table.start')}</TableCell>
+              <TableCell>{t('hackathons.list.table.end')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -107,10 +115,10 @@ export default function HackathonsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Theme</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell>Start</TableCell>
-              <TableCell>End</TableCell>
+              <TableCell>{t('hackathons.list.table.theme')}</TableCell>
+              <TableCell>{t('hackathons.list.table.status')}</TableCell>
+              <TableCell>{t('hackathons.list.table.start')}</TableCell>
+              <TableCell>{t('hackathons.list.table.end')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -119,13 +127,17 @@ export default function HackathonsListPage() {
               <TableRow key={h.id}>
                 <TableCell>{h.theme}</TableCell>
                 <TableCell>
-                  <Chip size="small" label={HackathonStatusLabels[h.status]} color={HackathonStatusColors[h.status]} />
+                  <Chip
+                    size="small"
+                    label={t(`enums.hackathonStatus.${h.status}`)}
+                    color={HackathonStatusColors[h.status]}
+                  />
                 </TableCell>
-                <TableCell>{new Date(h.startDate).toLocaleDateString()}</TableCell>
-                <TableCell>{new Date(h.endDate).toLocaleDateString()}</TableCell>
+                <TableCell>{formatDate(h.startDate, i18n.language)}</TableCell>
+                <TableCell>{formatDate(h.endDate, i18n.language)}</TableCell>
                 <TableCell align="right">
                   <Button component={RouterLink} to={`/hackathons/${h.id}`} size="small">
-                    View
+                    {t('common.view')}
                   </Button>
                 </TableCell>
               </TableRow>
@@ -137,7 +149,7 @@ export default function HackathonsListPage() {
       {!loading && !error && !isAdmin && (
         <>
           {hackathons?.length === 0 && (
-            <Typography color="text.secondary">No hackathons match your filters.</Typography>
+            <Typography color="text.secondary">{t('hackathons.list.noMatches')}</Typography>
           )}
           <Grid container spacing={2}>
             {hackathons?.map((h) => (

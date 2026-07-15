@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useLocation, Link as RouterLink } from 'react-router-dom'
+import { Trans, useTranslation } from 'react-i18next'
 import Box from '../components/Box'
 import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
@@ -10,6 +11,7 @@ import { useAuth } from '../context/AuthContext'
 import ErrorAlert from '../components/ErrorAlert'
 
 export default function LoginPage() {
+  const { t } = useTranslation()
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -38,12 +40,12 @@ export default function LoginPage() {
   return (
     <Box maxWidth={400} mx="auto">
       <Typography variant="h4" gutterBottom>
-        Login
+        {t('auth.login.title')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
-          label="Username"
+          label={t('auth.login.username')}
           name="username"
           value={form.username}
           onChange={handleChange}
@@ -51,7 +53,7 @@ export default function LoginPage() {
           autoFocus
         />
         <TextField
-          label="Password"
+          label={t('auth.login.password')}
           name="password"
           type="password"
           value={form.password}
@@ -59,11 +61,14 @@ export default function LoginPage() {
           required
         />
         <Button type="submit" variant="contained" disabled={submitting} startIcon={<LoginIcon />}>
-          Login
+          {t('auth.login.submit')}
         </Button>
       </Box>
       <Typography sx={{ mt: 2 }}>
-        No account? <Link component={RouterLink} to="/register">Register</Link>
+        <Trans
+          i18nKey="auth.login.noAccountPrompt"
+          components={{ registerLink: <Link component={RouterLink} to="/register" /> }}
+        />
       </Typography>
     </Box>
   )

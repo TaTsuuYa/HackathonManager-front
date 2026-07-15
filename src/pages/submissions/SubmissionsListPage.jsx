@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -25,6 +26,7 @@ import TableSkeleton from '../../components/TableSkeleton'
 import PaginationControls from '../../components/PaginationControls'
 
 export default function SubmissionsListPage() {
+  const { t } = useTranslation()
   const { user, isAuthenticated } = useAuth()
   const isAdmin = user?.role === RoleNames.Admin
   const isMentor = user?.role === RoleNames.Mentor
@@ -52,7 +54,7 @@ export default function SubmissionsListPage() {
 
   const { data: submissions, meta, loading, error } = useSubmissions(filters)
   const { data: myTeams } = useTeams({ MemberId: user?.id }, isAuthenticated)
-  const myTeamIds = new Set((myTeams ?? []).map((t) => t.id))
+  const myTeamIds = new Set((myTeams ?? []).map((team) => team.id))
 
   const filteredSubmissions =
     isAuthenticated && onlyMine ? (submissions ?? []).filter((s) => myTeamIds.has(s.teamId)) : submissions
@@ -79,20 +81,25 @@ export default function SubmissionsListPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Submissions</Typography>
+        <Typography variant="h4">{t('submissions.list.title')}</Typography>
         {!isAdmin && !isMentor && (
           <Button component={RouterLink} to="/submissions/new" variant="contained" startIcon={<UploadFileIcon />}>
-            Submit
+            {t('submissions.list.submit')}
           </Button>
         )}
       </Box>
 
       <Box display="flex" flexWrap="wrap" alignItems="center" gap={2} mb={3}>
-        <TextField label="Search" value={query} onChange={(e) => handleQueryChange(e.target.value)} size="small" />
+        <TextField
+          label={t('submissions.list.search')}
+          value={query}
+          onChange={(e) => handleQueryChange(e.target.value)}
+          size="small"
+        />
         {isAuthenticated && (
           <FormControlLabel
             control={<Checkbox checked={onlyMine} onChange={(e) => handleOnlyMineChange(e.target.checked)} />}
-            label="Only my team's submissions"
+            label={t('submissions.list.onlyMine')}
           />
         )}
       </Box>
@@ -103,10 +110,10 @@ export default function SubmissionsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Title</TableCell>
-              <TableCell>Team</TableCell>
-              <TableCell>Hackathon</TableCell>
-              <TableCell>URL</TableCell>
+              <TableCell>{t('submissions.list.table.title')}</TableCell>
+              <TableCell>{t('submissions.list.table.team')}</TableCell>
+              <TableCell>{t('submissions.list.table.hackathon')}</TableCell>
+              <TableCell>{t('submissions.list.table.url')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -118,16 +125,16 @@ export default function SubmissionsListPage() {
         <>
           {visibleSubmissions?.length === 0 && (
             <Typography color="text.secondary" sx={{ mb: 2 }}>
-              {onlyMine ? "Your team hasn't submitted anything yet." : 'No submissions match your search.'}
+              {onlyMine ? t('submissions.list.noSubmissionsOnlyMine') : t('submissions.list.noSubmissionsSearch')}
             </Typography>
           )}
           <TableContainer><Table>
             <TableHead>
               <TableRow>
-                <TableCell>Title</TableCell>
-                <TableCell>Team</TableCell>
-                <TableCell>Hackathon</TableCell>
-                <TableCell>URL</TableCell>
+                <TableCell>{t('submissions.list.table.title')}</TableCell>
+                <TableCell>{t('submissions.list.table.team')}</TableCell>
+                <TableCell>{t('submissions.list.table.hackathon')}</TableCell>
+                <TableCell>{t('submissions.list.table.url')}</TableCell>
                 <TableCell />
               </TableRow>
             </TableHead>
@@ -137,12 +144,12 @@ export default function SubmissionsListPage() {
                   <TableCell>{s.title}</TableCell>
                   <TableCell>
                     <Link component={RouterLink} to={`/teams/${s.teamId}`}>
-                      Team #{s.teamId}
+                      {t('common.teamHash', { id: s.teamId })}
                     </Link>
                   </TableCell>
                   <TableCell>
                     <Link component={RouterLink} to={`/hackathons/${s.hackathonId}`}>
-                      Hackathon #{s.hackathonId}
+                      {t('common.hackathonHash', { id: s.hackathonId })}
                     </Link>
                   </TableCell>
                   <TableCell sx={{ maxWidth: 240, wordBreak: 'break-all' }}>
@@ -152,7 +159,7 @@ export default function SubmissionsListPage() {
                   </TableCell>
                   <TableCell align="right">
                     <Button component={RouterLink} to={`/submissions/${s.id}`} size="small">
-                      View
+                      {t('common.view')}
                     </Button>
                   </TableCell>
                 </TableRow>

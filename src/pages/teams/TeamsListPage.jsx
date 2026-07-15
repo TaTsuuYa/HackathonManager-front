@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -26,6 +27,7 @@ import CardGridSkeleton from '../../components/CardGridSkeleton'
 import PaginationControls from '../../components/PaginationControls'
 
 export default function TeamsListPage() {
+  const { t } = useTranslation()
   const { user, isAuthenticated } = useAuth()
   const isAdmin = user?.role === RoleNames.Admin
   const isMentor = user?.role === RoleNames.Mentor
@@ -55,20 +57,25 @@ export default function TeamsListPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Teams</Typography>
+        <Typography variant="h4">{t('teams.list.title')}</Typography>
         {isAuthenticated && !isAdmin && !isMentor && (
           <Button component={RouterLink} to="/teams/new" variant="contained" startIcon={<AddIcon />}>
-            New Team
+            {t('teams.list.newTeam')}
           </Button>
         )}
       </Box>
 
       <Box display="flex" flexWrap="wrap" alignItems="center" gap={2} mb={3}>
-        <TextField label="Search" value={query} onChange={(e) => handleQueryChange(e.target.value)} size="small" />
+        <TextField
+          label={t('teams.list.search')}
+          value={query}
+          onChange={(e) => handleQueryChange(e.target.value)}
+          size="small"
+        />
         {isAuthenticated && (
           <FormControlLabel
             control={<Checkbox checked={onlyMine} onChange={(e) => handleOnlyMineChange(e.target.checked)} />}
-            label="Only my teams"
+            label={t('teams.list.onlyMine')}
           />
         )}
       </Box>
@@ -79,9 +86,9 @@ export default function TeamsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Leader</TableCell>
-              <TableCell>Members</TableCell>
+              <TableCell>{t('teams.list.table.name')}</TableCell>
+              <TableCell>{t('teams.list.table.leader')}</TableCell>
+              <TableCell>{t('teams.list.table.members')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -95,21 +102,21 @@ export default function TeamsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Leader</TableCell>
-              <TableCell>Members</TableCell>
+              <TableCell>{t('teams.list.table.name')}</TableCell>
+              <TableCell>{t('teams.list.table.leader')}</TableCell>
+              <TableCell>{t('teams.list.table.members')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
           <TableBody>
-            {teams?.map((t) => (
-              <TableRow key={t.id}>
-                <TableCell>{t.name}</TableCell>
-                <TableCell>{t.leaderDisplayName}</TableCell>
-                <TableCell>{t.members?.length ?? 0}</TableCell>
+            {teams?.map((team) => (
+              <TableRow key={team.id}>
+                <TableCell>{team.name}</TableCell>
+                <TableCell>{team.leaderDisplayName}</TableCell>
+                <TableCell>{team.members?.length ?? 0}</TableCell>
                 <TableCell align="right">
-                  <Button component={RouterLink} to={`/teams/${t.id}`} size="small">
-                    View
+                  <Button component={RouterLink} to={`/teams/${team.id}`} size="small">
+                    {t('common.view')}
                   </Button>
                 </TableCell>
               </TableRow>
@@ -122,13 +129,13 @@ export default function TeamsListPage() {
         <>
           {teams?.length === 0 && (
             <Typography color="text.secondary">
-              {onlyMine ? "You're not part of any teams yet." : 'No teams match your search.'}
+              {onlyMine ? t('teams.list.noTeamsOnlyMine') : t('teams.list.noTeamsSearch')}
             </Typography>
           )}
           <Grid container spacing={2}>
-            {teams?.map((t) => (
-              <Grid key={t.id} size={{ xs: 12, sm: 6, md: 4 }}>
-                <TeamCard team={t} />
+            {teams?.map((team) => (
+              <Grid key={team.id} size={{ xs: 12, sm: 6, md: 4 }}>
+                <TeamCard team={team} />
               </Grid>
             ))}
           </Grid>

@@ -1,0 +1,11 @@
+{
+  "required": "Ce champ est obligatoire.",
+  "mustBeNumber": "Doit être un nombre.",
+  "inRange": "Doit être compris entre {{min}} et {{max}}.",
+  "mustBeFutureDate": "Doit être dans le futur.",
+  "mustBeAfterStartDate": "Doit être après la date de début.",
+  "mustBeValidUrl": "Doit être une URL valide.",
+  "urlMustStartWithHttp": "L'URL doit commencer par http ou https.",
+  "urlMustHaveHost": "L'URL doit avoir un hôte.",
+  "urlHostLooksInvalid": "L'hôte de l'URL semble invalide."
+}

@@ -1,4 +1,5 @@
 import { Link as RouterLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -23,6 +24,7 @@ import TableSkeleton from '../../components/TableSkeleton'
 import PaginationControls from '../../components/PaginationControls'
 
 export default function EvaluationsListPage() {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const { get, update } = useQueryParams()
   const hackathonId = get('hackathonId', '')
@@ -33,7 +35,7 @@ export default function EvaluationsListPage() {
   const { data: hackathons } = useHackathons({ PageSize: 100 })
   const { data: teams } = useTeams({ PageSize: 100 })
   const selectedHackathon = hackathons?.find((h) => String(h.id) === hackathonId) ?? null
-  const selectedTeam = teams?.find((t) => String(t.id) === teamId) ?? null
+  const selectedTeam = teams?.find((team) => String(team.id) === teamId) ?? null
 
   const filters = { Page: page, PageSize: pageSize }
   if (hackathonId) filters.HackathonId = hackathonId
@@ -52,10 +54,10 @@ export default function EvaluationsListPage() {
   return (
     <div>
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={2} flexWrap="wrap" gap={2}>
-        <Typography variant="h4">Evaluations</Typography>
+        <Typography variant="h4">{t('evaluations.list.title')}</Typography>
         {user?.role === RoleNames.Mentor && (
           <Button component={RouterLink} to="/evaluations/new" variant="contained" startIcon={<RateReviewIcon />}>
-            Evaluate
+            {t('evaluations.list.evaluate')}
           </Button>
         )}
       </Box>
@@ -69,7 +71,7 @@ export default function EvaluationsListPage() {
           onChange={(e, option) => handleHackathonChange(option)}
           size="small"
           sx={{ minWidth: 220 }}
-          renderInput={(params) => <TextField {...params} label="Hackathon" />}
+          renderInput={(params) => <TextField {...params} label={t('evaluations.list.hackathonFilter')} />}
         />
         <Autocomplete
           options={teams ?? []}
@@ -79,7 +81,7 @@ export default function EvaluationsListPage() {
           onChange={(e, option) => handleTeamChange(option)}
           size="small"
           sx={{ minWidth: 220 }}
-          renderInput={(params) => <TextField {...params} label="Team" />}
+          renderInput={(params) => <TextField {...params} label={t('evaluations.list.teamFilter')} />}
         />
       </Box>
 
@@ -89,13 +91,13 @@ export default function EvaluationsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Hackathon</TableCell>
-              <TableCell>Team</TableCell>
-              <TableCell>Mentor</TableCell>
-              <TableCell>Innovation</TableCell>
-              <TableCell>Technical</TableCell>
-              <TableCell>Presentation</TableCell>
-              <TableCell>Pertinence</TableCell>
+              <TableCell>{t('evaluations.list.table.hackathon')}</TableCell>
+              <TableCell>{t('evaluations.list.table.team')}</TableCell>
+              <TableCell>{t('evaluations.list.table.mentor')}</TableCell>
+              <TableCell>{t('evaluations.criteria.innovation')}</TableCell>
+              <TableCell>{t('evaluations.criteria.technical')}</TableCell>
+              <TableCell>{t('evaluations.criteria.presentation')}</TableCell>
+              <TableCell>{t('evaluations.criteria.pertinence')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -107,13 +109,13 @@ export default function EvaluationsListPage() {
         <TableContainer><Table>
           <TableHead>
             <TableRow>
-              <TableCell>Hackathon</TableCell>
-              <TableCell>Team</TableCell>
-              <TableCell>Mentor</TableCell>
-              <TableCell>Innovation</TableCell>
-              <TableCell>Technical</TableCell>
-              <TableCell>Presentation</TableCell>
-              <TableCell>Pertinence</TableCell>
+              <TableCell>{t('evaluations.list.table.hackathon')}</TableCell>
+              <TableCell>{t('evaluations.list.table.team')}</TableCell>
+              <TableCell>{t('evaluations.list.table.mentor')}</TableCell>
+              <TableCell>{t('evaluations.criteria.innovation')}</TableCell>
+              <TableCell>{t('evaluations.criteria.technical')}</TableCell>
+              <TableCell>{t('evaluations.criteria.presentation')}</TableCell>
+              <TableCell>{t('evaluations.criteria.pertinence')}</TableCell>
               <TableCell />
             </TableRow>
           </TableHead>
@@ -129,7 +131,7 @@ export default function EvaluationsListPage() {
                 <TableCell>{ev.solutionPertinenceScore}</TableCell>
                 <TableCell align="right">
                   <Button component={RouterLink} to={`/evaluations/${ev.id}`} size="small">
-                    View
+                    {t('common.view')}
                   </Button>
                 </TableCell>
               </TableRow>

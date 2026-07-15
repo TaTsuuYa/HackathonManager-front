@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
@@ -17,6 +18,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 const emptyForm = { theme: '', rules: '', evaluationCriteria: '', startDate: null, endDate: null }
 
 export default function HackathonFormPage() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const isEdit = !!id
   const navigate = useNavigate()
@@ -76,7 +78,7 @@ export default function HackathonFormPage() {
     }
     try {
       const result = isEdit ? await updateHackathon(id, dto) : await createHackathon(dto)
-      showSuccess(isEdit ? 'Hackathon updated.' : 'Hackathon created.')
+      showSuccess(isEdit ? t('hackathons.form.updated') : t('hackathons.form.created'))
       navigate(`/hackathons/${result.id}`)
     } catch (err) {
       setError(err)
@@ -91,12 +93,12 @@ export default function HackathonFormPage() {
   return (
     <Box maxWidth={600} mx="auto">
       <Typography variant="h4" gutterBottom>
-        {isEdit ? 'Edit hackathon' : 'New hackathon'}
+        {isEdit ? t('hackathons.form.editTitle') : t('hackathons.form.newTitle')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
-          label="Theme"
+          label={t('hackathons.form.theme')}
           name="theme"
           value={form.theme}
           onChange={handleChange}
@@ -105,7 +107,7 @@ export default function HackathonFormPage() {
           required
         />
         <TextField
-          label="Rules"
+          label={t('hackathons.form.rules')}
           name="rules"
           value={form.rules}
           onChange={handleChange}
@@ -116,7 +118,7 @@ export default function HackathonFormPage() {
           required
         />
         <TextField
-          label="Evaluation criteria"
+          label={t('hackathons.form.evaluationCriteria')}
           name="evaluationCriteria"
           value={form.evaluationCriteria}
           onChange={handleChange}
@@ -127,19 +129,19 @@ export default function HackathonFormPage() {
           required
         />
         <DateTimePicker
-          label="Start date"
+          label={t('hackathons.form.startDate')}
           value={form.startDate}
           onChange={(value) => setForm((f) => ({ ...f, startDate: value }))}
           slotProps={{ textField: { error: !!fieldErrors.startDate, helperText: fieldErrors.startDate } }}
         />
         <DateTimePicker
-          label="End date"
+          label={t('hackathons.form.endDate')}
           value={form.endDate}
           onChange={(value) => setForm((f) => ({ ...f, endDate: value }))}
           slotProps={{ textField: { error: !!fieldErrors.endDate, helperText: fieldErrors.endDate } }}
         />
         <Button type="submit" variant="contained" disabled={submitting} startIcon={<SaveIcon />}>
-          {isEdit ? 'Save changes' : 'Create hackathon'}
+          {isEdit ? t('hackathons.form.editSubmit') : t('hackathons.form.createSubmit')}
         </Button>
       </Box>
     </Box>

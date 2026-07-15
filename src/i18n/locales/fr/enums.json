@@ -1,0 +1,12 @@
+{
+  "roles": {
+    "Admin": "Admin",
+    "Mentor": "Mentor",
+    "Participant": "Participant"
+  },
+  "hackathonStatus": {
+    "0": "Terminé",
+    "1": "En cours",
+    "2": "À venir"
+  }
+}

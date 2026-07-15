@@ -1,0 +1,35 @@
+{
+  "list": {
+    "title": "Utilisateurs",
+    "newUser": "Nouvel utilisateur",
+    "name": "Nom",
+    "role": "Rôle",
+    "table": {
+      "username": "Nom d'utilisateur",
+      "displayName": "Nom d'affichage",
+      "role": "Rôle"
+    },
+    "deleted": "{{displayName}} supprimé.",
+    "deleteDialog": {
+      "title": "Supprimer l'utilisateur",
+      "description": "Supprimer définitivement {{displayName}} ?"
+    }
+  },
+  "form": {
+    "newTitle": "Nouvel utilisateur",
+    "editTitle": "Modifier l'utilisateur",
+    "username": "Nom d'utilisateur",
+    "displayName": "Nom d'affichage",
+    "role": "Rôle",
+    "password": "Mot de passe",
+    "createSubmit": "Créer l'utilisateur",
+    "editSubmit": "Enregistrer les modifications",
+    "created": "Utilisateur créé.",
+    "updated": "Utilisateur mis à jour.",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "resetSubmit": "Réinitialiser",
+    "enterNewPasswordFirst": "Saisissez d'abord un nouveau mot de passe.",
+    "passwordResetSuccess": "Mot de passe réinitialisé avec succès."
+  }
+}

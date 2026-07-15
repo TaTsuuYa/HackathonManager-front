@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link as RouterLink } from 'react-router-dom'
+import { Trans, useTranslation } from 'react-i18next'
 import Box from '../components/Box'
 import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
@@ -12,6 +13,7 @@ import { required } from '../utils/validators'
 import { useSnackbar } from '../context/SnackbarContext'
 
 export default function RegisterPage() {
+  const { t } = useTranslation()
   const { register } = useAuth()
   const { showSuccess } = useSnackbar()
   const navigate = useNavigate()
@@ -32,7 +34,7 @@ export default function RegisterPage() {
     if (displayNameError) errors.displayName = displayNameError
     const passwordError = required(form.password)
     if (passwordError) errors.password = passwordError
-    if (form.password !== form.confirmPassword) errors.confirmPassword = 'Passwords do not match.'
+    if (form.password !== form.confirmPassword) errors.confirmPassword = t('auth.register.passwordsDoNotMatch')
     setFieldErrors(errors)
     return Object.keys(errors).length === 0
   }
@@ -44,7 +46,7 @@ export default function RegisterPage() {
     setSubmitting(true)
     try {
       await register(form.username, form.displayName, form.password)
-      showSuccess(`Welcome, ${form.displayName}!`)
+      showSuccess(t('auth.register.welcome', { displayName: form.displayName }))
       navigate('/', { replace: true })
     } catch (err) {
       setError(err)
@@ -57,12 +59,12 @@ export default function RegisterPage() {
   return (
     <Box maxWidth={400} mx="auto">
       <Typography variant="h4" gutterBottom>
-        Register
+        {t('auth.register.title')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
-          label="Username"
+          label={t('auth.register.username')}
           name="username"
           value={form.username}
           onChange={handleChange}
@@ -72,7 +74,7 @@ export default function RegisterPage() {
           autoFocus
         />
         <TextField
-          label="Display name"
+          label={t('auth.register.displayName')}
           name="displayName"
           value={form.displayName}
           onChange={handleChange}
@@ -81,17 +83,17 @@ export default function RegisterPage() {
           required
         />
         <TextField
-          label="Password"
+          label={t('auth.register.password')}
           name="password"
           type="password"
           value={form.password}
           onChange={handleChange}
           error={!!fieldErrors.password}
-          helperText={fieldErrors.password || 'At least one uppercase, lowercase, digit, and symbol.'}
+          helperText={fieldErrors.password || t('auth.register.passwordHint')}
           required
         />
         <TextField
-          label="Confirm password"
+          label={t('auth.register.confirmPassword')}
           name="confirmPassword"
           type="password"
           value={form.confirmPassword}
@@ -101,11 +103,14 @@ export default function RegisterPage() {
           required
         />
         <Button type="submit" variant="contained" disabled={submitting} startIcon={<PersonAddAlt1Icon />}>
-          Register
+          {t('auth.register.submit')}
         </Button>
       </Box>
       <Typography sx={{ mt: 2 }}>
-        Already have an account? <Link component={RouterLink} to="/login">Login</Link>
+        <Trans
+          i18nKey="auth.register.alreadyHaveAccountPrompt"
+          components={{ loginLink: <Link component={RouterLink} to="/login" /> }}
+        />
       </Typography>
     </Box>
   )

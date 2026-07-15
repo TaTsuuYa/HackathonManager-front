@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate, Link as RouterLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Box from "../../components/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
@@ -26,13 +27,14 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import RateReviewIcon from "@mui/icons-material/RateReview";
 
 const criteriaFields = [
-  ["innovationScore", "Innovation"],
-  ["technicalQualityScore", "Technical quality"],
-  ["presentationQualityScore", "Presentation quality"],
-  ["solutionPertinenceScore", "Solution pertinence"],
+  ["innovationScore", "evaluations.criteria.innovation"],
+  ["technicalQualityScore", "evaluations.criteria.technical"],
+  ["presentationQualityScore", "evaluations.criteria.presentation"],
+  ["solutionPertinenceScore", "evaluations.criteria.pertinence"],
 ];
 
 export default function SubmissionDetailPage() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -54,8 +56,8 @@ export default function SubmissionDetailPage() {
   // Per-criterion average across all evaluations, then the final score is the
   // average of those criterion averages (not a raw average of every score).
   const criteriaAverages = evaluations?.length
-    ? criteriaFields.map(([field, label]) => ({
-        label,
+    ? criteriaFields.map(([field, labelKey]) => ({
+        labelKey,
         average:
           evaluations.reduce((sum, ev) => sum + ev[field], 0) /
           evaluations.length,
@@ -69,7 +71,7 @@ export default function SubmissionDetailPage() {
   async function handleDelete() {
     try {
       await deleteSubmission(id);
-      showSuccess("Submission deleted.");
+      showSuccess(t("submissions.detail.deleted"));
       navigate("/submissions");
     } catch (err) {
       showError(err.message);
@@ -96,7 +98,7 @@ export default function SubmissionDetailPage() {
               variant="contained"
               startIcon={<RateReviewIcon />}
             >
-              Evaluate
+              {t("submissions.detail.evaluate")}
             </Button>
           )}
           {canDelete && (
@@ -106,7 +108,7 @@ export default function SubmissionDetailPage() {
               onClick={() => setConfirmDelete(true)}
               startIcon={<DeleteIcon />}
             >
-              Delete
+              {t("common.delete")}
             </Button>
           )}
         </Box>
@@ -114,14 +116,14 @@ export default function SubmissionDetailPage() {
 
       <Typography variant="body2" color="text.secondary" gutterBottom>
         <Link component={RouterLink} to={`/teams/${submission.teamId}`}>
-          {team?.name ?? `Team #${submission.teamId}`}
+          {team?.name ?? t("common.teamHash", { id: submission.teamId })}
         </Link>{" "}
         —{" "}
         <Link
           component={RouterLink}
           to={`/hackathons/${submission.hackathonId}`}
         >
-          Hackathon #{submission.hackathonId}
+          {t("common.hackathonHash", { id: submission.hackathonId })}
         </Link>
       </Typography>
 
@@ -145,26 +147,25 @@ export default function SubmissionDetailPage() {
         flexWrap="wrap"
         gap={2}
       >
-        <Typography variant="h6">Evaluations</Typography>
+        <Typography variant="h6">{t("submissions.detail.evaluationsTitle")}</Typography>
         {finalScore !== null && (
           <Typography variant="h6">
-            Final score: {finalScore.toFixed(2)} / 10
+            {t("submissions.detail.finalScore", { score: finalScore.toFixed(2) })}
           </Typography>
         )}
       </Box>
       {evaluations?.length === 0 && (
-        <Typography color="text.secondary">Not evaluated yet.</Typography>
+        <Typography color="text.secondary">{t("submissions.detail.notEvaluatedYet")}</Typography>
       )}
       {evaluations?.length > 0 && (
         <TableContainer>
           <Table>
             <TableHead>
               <TableRow>
-                <TableCell>Mentor</TableCell>
-                <TableCell>Innovation</TableCell>
-                <TableCell>Technical</TableCell>
-                <TableCell>Presentation</TableCell>
-                <TableCell>Pertinence</TableCell>
+                <TableCell>{t("submissions.detail.table.mentor")}</TableCell>
+                {criteriaFields.map(([field, labelKey]) => (
+                  <TableCell key={field}>{t(labelKey)}</TableCell>
+                ))}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -180,9 +181,9 @@ export default function SubmissionDetailPage() {
             </TableBody>
             <TableFooter>
               <TableRow>
-                <TableCell sx={{ fontWeight: 600 }}>Average</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>{t("submissions.detail.average")}</TableCell>
                 {criteriaAverages.map((c) => (
-                  <TableCell key={c.label} sx={{ fontWeight: 600 }}>
+                  <TableCell key={c.labelKey} sx={{ fontWeight: 600 }}>
                     {c.average.toFixed(2)}
                   </TableCell>
                 ))}
@@ -194,9 +195,9 @@ export default function SubmissionDetailPage() {
 
       <ConfirmDialog
         open={confirmDelete}
-        title="Delete submission"
-        description="This will permanently delete this submission. Continue?"
-        confirmLabel="Delete"
+        title={t("submissions.detail.deleteDialog.title")}
+        description={t("submissions.detail.deleteDialog.description")}
+        confirmLabel={t("common.delete")}
         confirmColor="error"
         onConfirm={handleDelete}
         onClose={() => setConfirmDelete(false)}

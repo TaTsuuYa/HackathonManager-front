@@ -3,11 +3,13 @@ import Pagination from '@mui/material/Pagination'
 import TextField from '@mui/material/TextField'
 import MenuItem from '@mui/material/MenuItem'
 import Typography from '@mui/material/Typography'
+import { useTranslation } from 'react-i18next'
 
 // Page sizes offered in the UI — all within the API's accepted 1-100 range.
 const PAGE_SIZE_OPTIONS = [10, 20, 50, 100]
 
 export default function PaginationControls({ page, pageSize, meta, onPageChange, onPageSizeChange }) {
+  const { t } = useTranslation()
   if (!meta || meta.total === 0) return null
 
   const start = (page - 1) * pageSize + 1
@@ -16,12 +18,12 @@ export default function PaginationControls({ page, pageSize, meta, onPageChange,
   return (
     <Box display="flex" flexWrap="wrap" justifyContent="space-between" alignItems="center" gap={2} mt={3}>
       <Typography variant="body2" color="text.secondary">
-        {start}–{end} of {meta.total}
+        {t('common.pagination.range', { start, end, total: meta.total })}
       </Typography>
       <Box display="flex" flexWrap="wrap" alignItems="center" gap={2}>
         <TextField
           select
-          label="Per page"
+          label={t('common.pagination.perPage')}
           size="small"
           value={pageSize}
           onChange={(e) => onPageSizeChange(Number(e.target.value))}

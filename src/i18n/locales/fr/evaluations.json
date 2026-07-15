@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "innovation": "Innovation",
+    "technical": "Qualité technique",
+    "presentation": "Qualité de la présentation",
+    "pertinence": "Pertinence de la solution"
+  },
+  "list": {
+    "title": "Évaluations",
+    "evaluate": "Évaluer",
+    "hackathonFilter": "Hackathon",
+    "teamFilter": "Équipe",
+    "table": {
+      "hackathon": "Hackathon",
+      "team": "Équipe",
+      "mentor": "Mentor"
+    }
+  },
+  "detail": {
+    "title": "Évaluation #{{id}}",
+    "evaluatedBy": "— évalué par {{mentorName}}",
+    "viewSubmission": "Voir la soumission",
+    "deleted": "Évaluation supprimée.",
+    "deleteDialog": {
+      "title": "Supprimer l'évaluation",
+      "description": "Cette action supprimera définitivement cette évaluation. Continuer ?"
+    }
+  },
+  "form": {
+    "title": "Évaluer une soumission",
+    "submission": "Soumission",
+    "hackathonNotClosed": "Le hackathon de cette soumission n'est pas encore terminé — les évaluations ouvrent une fois qu'il est clôturé.",
+    "alreadyEvaluated": "Vous avez déjà évalué cette soumission.",
+    "scoreLabel": "{{label}} (0-10)",
+    "submit": "Soumettre l'évaluation",
+    "submitted": "Évaluation soumise."
+  }
+}

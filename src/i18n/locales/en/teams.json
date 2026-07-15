@@ -1,0 +1,64 @@
+{
+  "list": {
+    "title": "Teams",
+    "newTeam": "New Team",
+    "search": "Search",
+    "onlyMine": "Only my teams",
+    "table": {
+      "name": "Name",
+      "leader": "Leader",
+      "members": "Members"
+    },
+    "noTeamsOnlyMine": "You're not part of any teams yet.",
+    "noTeamsSearch": "No teams match your search."
+  },
+  "detail": {
+    "leader": "Leader",
+    "members": "Members",
+    "noOtherMembers": "No other members yet.",
+    "leaderChip": "Leader",
+    "memberChip": "Member",
+    "removeFromTeam": "Remove from team",
+    "kick": "Kick",
+    "leave": "Leave",
+    "join": "Join",
+    "joined": "You joined the team.",
+    "left": "You left the team.",
+    "memberRemoved": "{{displayName}} removed from the team.",
+    "deleted": "Team deleted.",
+    "leaveDialog": {
+      "title": "Leave team",
+      "description": "Are you sure you want to leave this team?"
+    },
+    "kickDialog": {
+      "title": "Remove member",
+      "description": "Remove {{displayName}} from this team?"
+    },
+    "deleteDialog": {
+      "title": "Delete team",
+      "description": "This will permanently delete this team. Continue?"
+    }
+  },
+  "form": {
+    "newTitle": "New team",
+    "editTitle": "Edit team",
+    "name": "Name",
+    "description": "Description",
+    "createSubmit": "Create team",
+    "editSubmit": "Save changes",
+    "created": "Team created.",
+    "updated": "Team updated."
+  },
+  "transfer": {
+    "title": "Transfer leadership to leave the team",
+    "description": "As the team leader, you must choose a new leader before you can leave.",
+    "noCandidates": "There are no other members to promote. Add a member first, or delete the team instead.",
+    "newLeader": "New leader",
+    "submit": "Transfer & leave",
+    "success": "Leadership transferred — you left the team."
+  },
+  "card": {
+    "ledBy": "Led by {{name}}",
+    "viewTeam": "View team"
+  }
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
@@ -13,6 +14,7 @@ import { useSnackbar } from '../../context/SnackbarContext'
 
 // Shown when the team leader clicks "Leave": they must hand off leadership first.
 export default function TransferLeadershipDialog({ open, team, onClose, onDone }) {
+  const { t } = useTranslation()
   const { showSuccess } = useSnackbar()
   const [newLeaderId, setNewLeaderId] = useState('')
   const [error, setError] = useState(null)
@@ -31,7 +33,7 @@ export default function TransferLeadershipDialog({ open, team, onClose, onDone }
         leaderId: newLeaderId,
       })
       await leaveTeam(team.id)
-      showSuccess('Leadership transferred — you left the team.')
+      showSuccess(t('teams.transfer.success'))
       onDone()
     } catch (err) {
       setError(err)
@@ -42,21 +44,17 @@ export default function TransferLeadershipDialog({ open, team, onClose, onDone }
 
   return (
     <Dialog open={open} onClose={onClose}>
-      <DialogTitle>Transfer leadership to leave the team</DialogTitle>
+      <DialogTitle>{t('teams.transfer.title')}</DialogTitle>
       <DialogContent>
-        <DialogContentText sx={{ mb: 2 }}>
-          As the team leader, you must choose a new leader before you can leave.
-        </DialogContentText>
+        <DialogContentText sx={{ mb: 2 }}>{t('teams.transfer.description')}</DialogContentText>
         <ErrorAlert error={error} sx={{ mb: 2 }} />
         {candidates.length === 0 ? (
-          <DialogContentText color="error">
-            There are no other members to promote. Add a member first, or delete the team instead.
-          </DialogContentText>
+          <DialogContentText color="error">{t('teams.transfer.noCandidates')}</DialogContentText>
         ) : (
           <TextField
             select
             fullWidth
-            label="New leader"
+            label={t('teams.transfer.newLeader')}
             value={newLeaderId}
             onChange={(e) => setNewLeaderId(e.target.value)}
           >
@@ -69,13 +67,13 @@ export default function TransferLeadershipDialog({ open, team, onClose, onDone }
         )}
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose}>Cancel</Button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
         <Button
           onClick={handleConfirm}
           variant="contained"
           disabled={!newLeaderId || submitting || candidates.length === 0}
         >
-          Transfer & leave
+          {t('teams.transfer.submit')}
         </Button>
       </DialogActions>
     </Dialog>

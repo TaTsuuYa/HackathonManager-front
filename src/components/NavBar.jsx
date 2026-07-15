@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
@@ -23,29 +24,35 @@ import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
 import LogoutIcon from "@mui/icons-material/Logout";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import TranslateIcon from "@mui/icons-material/Translate";
 import { useAuth } from "../context/AuthContext";
 import { useColorMode } from "../context/ColorModeContext";
+import { useLanguage } from "../context/LanguageContext";
 import { RoleNames } from "../utils/enums";
 
 const navLinks = [
-  { to: "/hackathons", label: "Hackathons" },
-  { to: "/teams", label: "Teams" },
-  { to: "/submissions", label: "Submissions", auth: true },
+  { to: "/hackathons", labelKey: "nav.links.hackathons" },
+  { to: "/teams", labelKey: "nav.links.teams" },
+  { to: "/submissions", labelKey: "nav.links.submissions", auth: true },
   {
     to: "/evaluations",
-    label: "Evaluations",
+    labelKey: "nav.links.evaluations",
     roles: [RoleNames.Mentor, RoleNames.Admin],
   },
-  { to: "/users", label: "Users", roles: [RoleNames.Admin] },
+  { to: "/users", labelKey: "nav.links.users", roles: [RoleNames.Admin] },
 ];
 
 export default function NavBar() {
+  const { t } = useTranslation();
   const { user, isAuthenticated, logout } = useAuth();
   const { mode, toggleMode } = useColorMode();
+  const { language, setLanguage, supportedLanguages } = useLanguage();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
+  const [langAnchorEl, setLangAnchorEl] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const accountMenuOpen = !!anchorEl;
+  const langMenuOpen = !!langAnchorEl;
 
   const visibleLinks = navLinks.filter((link) => {
     if (link.auth && !isAuthenticated) return false;
@@ -60,8 +67,13 @@ export default function NavBar() {
     navigate("/", { replace: true });
   }
 
+  function handleLanguageSelect(code) {
+    setLangAnchorEl(null);
+    setLanguage(code);
+  }
+
   const ModeIcon = mode === "dark" ? LightModeIcon : DarkModeIcon;
-  const modeLabel = mode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const modeLabel = mode === "dark" ? t("nav.switchToLightMode") : t("nav.switchToDarkMode");
 
   return (
     <AppBar position="static">
@@ -69,7 +81,7 @@ export default function NavBar() {
         <IconButton
           color="inherit"
           onClick={() => setDrawerOpen(true)}
-          aria-label="Open navigation menu"
+          aria-label={t("nav.openNavMenu")}
           sx={{ display: { xs: "inline-flex", md: "none" } }}
         >
           <MenuIcon />
@@ -85,7 +97,7 @@ export default function NavBar() {
             flexGrow: { xs: 1, md: 0 },
           }}
         >
-          Hackathon Manager
+          {t("nav.brand")}
         </Typography>
 
         <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, gap: 1 }}>
@@ -96,10 +108,39 @@ export default function NavBar() {
               component={RouterLink}
               to={link.to}
             >
-              {link.label}
+              {t(link.labelKey)}
             </Button>
           ))}
         </Box>
+
+        <Tooltip title={t("nav.changeLanguage")}>
+          <IconButton
+            color="inherit"
+            onClick={(e) => setLangAnchorEl(e.currentTarget)}
+            aria-label={t("nav.changeLanguage")}
+            aria-haspopup="true"
+            aria-expanded={langMenuOpen ? "true" : undefined}
+            aria-controls={langMenuOpen ? "language-menu" : undefined}
+          >
+            <TranslateIcon />
+          </IconButton>
+        </Tooltip>
+        <Menu
+          id="language-menu"
+          anchorEl={langAnchorEl}
+          open={langMenuOpen}
+          onClose={() => setLangAnchorEl(null)}
+        >
+          {supportedLanguages.map((l) => (
+            <MenuItem
+              key={l.code}
+              selected={l.code === language}
+              onClick={() => handleLanguageSelect(l.code)}
+            >
+              {l.label}
+            </MenuItem>
+          ))}
+        </Menu>
 
         <Tooltip title={modeLabel}>
           <IconButton color="inherit" onClick={toggleMode} aria-label={modeLabel}>
@@ -112,7 +153,7 @@ export default function NavBar() {
             <IconButton
               onClick={(e) => setAnchorEl(e.currentTarget)}
               size="small"
-              aria-label="Account menu"
+              aria-label={t("nav.accountMenu")}
               aria-haspopup="true"
               aria-expanded={accountMenuOpen ? "true" : undefined}
               aria-controls={accountMenuOpen ? "account-menu" : undefined}
@@ -135,7 +176,7 @@ export default function NavBar() {
               onClose={() => setAnchorEl(null)}
             >
               <MenuItem disabled>
-                {user.displayName} ({user.role})
+                {user.displayName} ({t(`enums.roles.${user.role}`)})
               </MenuItem>
               <MenuItem
                 component={RouterLink}
@@ -145,13 +186,13 @@ export default function NavBar() {
                 <ListItemIcon>
                   <ManageAccountsIcon fontSize="small" />
                 </ListItemIcon>
-                Account
+                {t("nav.account")}
               </MenuItem>
               <MenuItem onClick={handleLogout}>
                 <ListItemIcon>
                   <LogoutIcon fontSize="small" />
                 </ListItemIcon>
-                Logout
+                {t("nav.logout")}
               </MenuItem>
             </Menu>
           </Box>
@@ -163,7 +204,7 @@ export default function NavBar() {
               to="/login"
               startIcon={<LoginIcon />}
             >
-              Login
+              {t("nav.login")}
             </Button>
             <Button
               color="inherit"
@@ -172,7 +213,7 @@ export default function NavBar() {
               to="/register"
               startIcon={<PersonAddAlt1Icon />}
             >
-              Register
+              {t("nav.register")}
             </Button>
           </Box>
         )}
@@ -191,7 +232,7 @@ export default function NavBar() {
                   {user.displayName}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  {user.role}
+                  {t(`enums.roles.${user.role}`)}
                 </Typography>
               </Box>
               <Divider />
@@ -205,7 +246,7 @@ export default function NavBar() {
                 to={link.to}
                 onClick={() => setDrawerOpen(false)}
               >
-                <ListItemText primary={link.label} />
+                <ListItemText primary={t(link.labelKey)} />
               </ListItemButton>
             ))}
           </List>
@@ -217,6 +258,18 @@ export default function NavBar() {
               </ListItemIcon>
               <ListItemText primary={modeLabel} />
             </ListItemButton>
+            {supportedLanguages.map((l) => (
+              <ListItemButton
+                key={l.code}
+                selected={l.code === language}
+                onClick={() => handleLanguageSelect(l.code)}
+              >
+                <ListItemIcon>
+                  <TranslateIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText primary={l.label} />
+              </ListItemButton>
+            ))}
             {isAuthenticated ? (
               <>
                 <ListItemButton
@@ -227,13 +280,13 @@ export default function NavBar() {
                   <ListItemIcon>
                     <ManageAccountsIcon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary="Account" />
+                  <ListItemText primary={t("nav.account")} />
                 </ListItemButton>
                 <ListItemButton onClick={handleLogout}>
                   <ListItemIcon>
                     <LogoutIcon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary="Logout" />
+                  <ListItemText primary={t("nav.logout")} />
                 </ListItemButton>
               </>
             ) : (
@@ -246,7 +299,7 @@ export default function NavBar() {
                   <ListItemIcon>
                     <LoginIcon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary="Login" />
+                  <ListItemText primary={t("nav.login")} />
                 </ListItemButton>
                 <ListItemButton
                   component={RouterLink}
@@ -256,7 +309,7 @@ export default function NavBar() {
                   <ListItemIcon>
                     <PersonAddAlt1Icon fontSize="small" />
                   </ListItemIcon>
-                  <ListItemText primary="Register" />
+                  <ListItemText primary={t("nav.register")} />
                 </ListItemButton>
               </>
             )}

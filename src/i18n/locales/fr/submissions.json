@@ -1,0 +1,45 @@
+{
+  "list": {
+    "title": "Soumissions",
+    "submit": "Soumettre",
+    "search": "Rechercher",
+    "onlyMine": "Seulement les soumissions de mon équipe",
+    "table": {
+      "title": "Titre",
+      "team": "Équipe",
+      "hackathon": "Hackathon",
+      "url": "URL"
+    },
+    "noSubmissionsOnlyMine": "Votre équipe n'a encore rien soumis.",
+    "noSubmissionsSearch": "Aucune soumission ne correspond à votre recherche."
+  },
+  "detail": {
+    "evaluate": "Évaluer",
+    "evaluationsTitle": "Évaluations",
+    "finalScore": "Score final : {{score}} / 10",
+    "notEvaluatedYet": "Pas encore évalué.",
+    "table": {
+      "mentor": "Mentor"
+    },
+    "average": "Moyenne",
+    "deleted": "Soumission supprimée.",
+    "deleteDialog": {
+      "title": "Supprimer la soumission",
+      "description": "Cette action supprimera définitivement cette soumission. Continuer ?"
+    }
+  },
+  "form": {
+    "title": "Soumettre un projet",
+    "team": "Équipe",
+    "hackathon": "Hackathon",
+    "submissionTitle": "Titre",
+    "description": "Description",
+    "url": "URL",
+    "urlPlaceholder": "https://github.com/votre-equipe/projet",
+    "submit": "Soumettre",
+    "created": "Soumission créée.",
+    "alreadySubmitted": "Votre équipe a déjà soumis un projet pour ce hackathon.",
+    "deadlinePassed": "La date limite de soumission pour ce hackathon est dépassée.",
+    "mustLeadTeamPrompt": "Vous devez diriger une équipe pour soumettre un projet. <teamsLink>Parcourir les équipes</teamsLink> ou <newTeamLink>en créer une</newTeamLink>."
+  }
+}

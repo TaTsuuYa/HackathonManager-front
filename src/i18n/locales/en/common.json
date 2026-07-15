@@ -1,0 +1,17 @@
+{
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete",
+  "view": "View",
+  "search": "Search",
+  "all": "All",
+  "somethingWentWrong": "Something went wrong.",
+  "teamHash": "Team #{{id}}",
+  "hackathonHash": "Hackathon #{{id}}",
+  "pagination": {
+    "perPage": "Per page",
+    "range": "{{start}}–{{end}} of {{total}}"
+  }
+}

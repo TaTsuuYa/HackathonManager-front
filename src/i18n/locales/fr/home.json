@@ -1,0 +1,12 @@
+{
+  "brand": "Hackathon Manager",
+  "tagline": "Découvrez les hackathons à venir, formez une équipe et soumettez votre projet.",
+  "yourTeams": "Vos équipes",
+  "noTeamsYet": "Vous ne faites partie d'aucune équipe pour le moment.",
+  "yourSubmissions": "Les soumissions de votre équipe",
+  "noSubmissionsYet": "Aucune soumission de vos équipes pour le moment.",
+  "awaitingYourReview": "En attente de votre avis",
+  "nothingAwaitingReview": "Rien ne vous attend pour le moment.",
+  "upcomingHackathons": "Hackathons à venir",
+  "noUpcomingHackathons": "Aucun hackathon à venir pour le moment."
+}

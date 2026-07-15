@@ -1,0 +1,35 @@
+{
+  "list": {
+    "title": "Users",
+    "newUser": "New User",
+    "name": "Name",
+    "role": "Role",
+    "table": {
+      "username": "Username",
+      "displayName": "Display name",
+      "role": "Role"
+    },
+    "deleted": "{{displayName}} deleted.",
+    "deleteDialog": {
+      "title": "Delete user",
+      "description": "Permanently delete {{displayName}}?"
+    }
+  },
+  "form": {
+    "newTitle": "New user",
+    "editTitle": "Edit user",
+    "username": "Username",
+    "displayName": "Display name",
+    "role": "Role",
+    "password": "Password",
+    "createSubmit": "Create user",
+    "editSubmit": "Save changes",
+    "created": "User created.",
+    "updated": "User updated.",
+    "resetPassword": "Reset password",
+    "newPassword": "New password",
+    "resetSubmit": "Reset",
+    "enterNewPasswordFirst": "Enter a new password first.",
+    "passwordResetSuccess": "Password reset successfully."
+  }
+}

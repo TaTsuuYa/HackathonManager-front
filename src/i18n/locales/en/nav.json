@@ -1,0 +1,19 @@
+{
+  "brand": "Hackathon Manager",
+  "links": {
+    "hackathons": "Hackathons",
+    "teams": "Teams",
+    "submissions": "Submissions",
+    "evaluations": "Evaluations",
+    "users": "Users"
+  },
+  "openNavMenu": "Open navigation menu",
+  "accountMenu": "Account menu",
+  "account": "Account",
+  "logout": "Logout",
+  "login": "Login",
+  "register": "Register",
+  "switchToLightMode": "Switch to light mode",
+  "switchToDarkMode": "Switch to dark mode",
+  "changeLanguage": "Change language"
+}

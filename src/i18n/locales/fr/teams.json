@@ -1,0 +1,64 @@
+{
+  "list": {
+    "title": "Équipes",
+    "newTeam": "Nouvelle équipe",
+    "search": "Rechercher",
+    "onlyMine": "Seulement mes équipes",
+    "table": {
+      "name": "Nom",
+      "leader": "Chef d'équipe",
+      "members": "Membres"
+    },
+    "noTeamsOnlyMine": "Vous ne faites partie d'aucune équipe pour le moment.",
+    "noTeamsSearch": "Aucune équipe ne correspond à votre recherche."
+  },
+  "detail": {
+    "leader": "Chef d'équipe",
+    "members": "Membres",
+    "noOtherMembers": "Aucun autre membre pour le moment.",
+    "leaderChip": "Chef",
+    "memberChip": "Membre",
+    "removeFromTeam": "Retirer de l'équipe",
+    "kick": "Retirer",
+    "leave": "Quitter",
+    "join": "Rejoindre",
+    "joined": "Vous avez rejoint l'équipe.",
+    "left": "Vous avez quitté l'équipe.",
+    "memberRemoved": "{{displayName}} a été retiré de l'équipe.",
+    "deleted": "Équipe supprimée.",
+    "leaveDialog": {
+      "title": "Quitter l'équipe",
+      "description": "Voulez-vous vraiment quitter cette équipe ?"
+    },
+    "kickDialog": {
+      "title": "Retirer le membre",
+      "description": "Retirer {{displayName}} de cette équipe ?"
+    },
+    "deleteDialog": {
+      "title": "Supprimer l'équipe",
+      "description": "Cette action supprimera définitivement cette équipe. Continuer ?"
+    }
+  },
+  "form": {
+    "newTitle": "Nouvelle équipe",
+    "editTitle": "Modifier l'équipe",
+    "name": "Nom",
+    "description": "Description",
+    "createSubmit": "Créer l'équipe",
+    "editSubmit": "Enregistrer les modifications",
+    "created": "Équipe créée.",
+    "updated": "Équipe mise à jour."
+  },
+  "transfer": {
+    "title": "Transférer la direction pour quitter l'équipe",
+    "description": "En tant que chef d'équipe, vous devez choisir un nouveau chef avant de pouvoir partir.",
+    "noCandidates": "Il n'y a aucun autre membre à promouvoir. Ajoutez d'abord un membre, ou supprimez l'équipe à la place.",
+    "newLeader": "Nouveau chef",
+    "submit": "Transférer et quitter",
+    "success": "Direction transférée — vous avez quitté l'équipe."
+  },
+  "card": {
+    "ledBy": "Dirigée par {{name}}",
+    "viewTeam": "Voir l'équipe"
+  }
+}

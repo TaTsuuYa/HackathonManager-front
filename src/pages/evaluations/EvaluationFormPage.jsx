@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Box from '../../components/Box'
 import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
@@ -26,13 +27,14 @@ const emptyForm = {
 }
 
 const scoreFields = [
-  ['innovationScore', 'Innovation'],
-  ['technicalQualityScore', 'Technical quality'],
-  ['presentationQualityScore', 'Presentation quality'],
-  ['solutionPertinenceScore', 'Solution pertinence'],
+  ['innovationScore', 'evaluations.criteria.innovation'],
+  ['technicalQualityScore', 'evaluations.criteria.technical'],
+  ['presentationQualityScore', 'evaluations.criteria.presentation'],
+  ['solutionPertinenceScore', 'evaluations.criteria.pertinence'],
 ]
 
 export default function EvaluationFormPage() {
+  const { t } = useTranslation()
   const { user } = useAuth()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -89,7 +91,7 @@ export default function EvaluationFormPage() {
         presentationQualityScore: Number(form.presentationQualityScore),
         solutionPertinenceScore: Number(form.solutionPertinenceScore),
       })
-      showSuccess('Evaluation submitted.')
+      showSuccess(t('evaluations.form.submitted'))
       navigate(`/evaluations/${result.id}`)
     } catch (err) {
       setError(err)
@@ -102,13 +104,13 @@ export default function EvaluationFormPage() {
   return (
     <Box maxWidth={500} mx="auto">
       <Typography variant="h4" gutterBottom>
-        Evaluate a submission
+        {t('evaluations.form.title')}
       </Typography>
       <ErrorAlert error={error} sx={{ mb: 2 }} />
       <Box component="form" onSubmit={handleSubmit} display="flex" flexDirection="column" gap={2}>
         <TextField
           select
-          label="Submission"
+          label={t('evaluations.form.submission')}
           name="submissionId"
           value={form.submissionId}
           onChange={handleChange}
@@ -123,17 +125,13 @@ export default function EvaluationFormPage() {
           ))}
         </TextField>
 
-        {hackathonNotClosed && (
-          <ErrorAlert error="This submission's hackathon hasn't ended yet — evaluations open once it's closed." />
-        )}
-        {alreadyEvaluated && !hackathonNotClosed && (
-          <ErrorAlert error="You've already evaluated this submission." />
-        )}
+        {hackathonNotClosed && <ErrorAlert error={t('evaluations.form.hackathonNotClosed')} />}
+        {alreadyEvaluated && !hackathonNotClosed && <ErrorAlert error={t('evaluations.form.alreadyEvaluated')} />}
 
-        {scoreFields.map(([field, label]) => (
+        {scoreFields.map(([field, labelKey]) => (
           <TextField
             key={field}
-            label={`${label} (0-10)`}
+            label={t('evaluations.form.scoreLabel', { label: t(labelKey) })}
             name={field}
             type="number"
             inputProps={{ min: EvaluationScore.Min, max: EvaluationScore.Max, step: 0.5 }}
@@ -151,7 +149,7 @@ export default function EvaluationFormPage() {
           disabled={submitting || hackathonNotClosed || alreadyEvaluated}
           startIcon={<RateReviewIcon />}
         >
-          Submit evaluation
+          {t('evaluations.form.submit')}
         </Button>
       </Box>
     </Box>

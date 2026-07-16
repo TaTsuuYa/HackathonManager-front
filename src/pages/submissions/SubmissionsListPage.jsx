@@ -141,7 +141,14 @@ export default function SubmissionsListPage() {
             <TableBody>
               {visibleSubmissions?.map((s) => (
                 <TableRow key={s.id}>
-                  <TableCell>{s.title}</TableCell>
+                  <TableCell sx={{ maxWidth: 280 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 500 }}>{s.title}</Typography>
+                    {s.description && (
+                      <Typography variant="caption" color="text.disabled" noWrap component="div" title={s.description}>
+                        {s.description}
+                      </Typography>
+                    )}
+                  </TableCell>
                   <TableCell>
                     <Link component={RouterLink} to={`/teams/${s.teamId}`}>
                       {t('common.teamHash', { id: s.teamId })}

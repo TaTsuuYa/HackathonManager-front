@@ -111,7 +111,14 @@ export default function TeamsListPage() {
           <TableBody>
             {teams?.map((team) => (
               <TableRow key={team.id}>
-                <TableCell>{team.name}</TableCell>
+                <TableCell sx={{ maxWidth: 280 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 500 }}>{team.name}</Typography>
+                  {team.description && (
+                    <Typography variant="caption" color="text.disabled" noWrap component="div" title={team.description}>
+                      {team.description}
+                    </Typography>
+                  )}
+                </TableCell>
                 <TableCell>{team.leaderDisplayName}</TableCell>
                 <TableCell>{team.members?.length ?? 0}</TableCell>
                 <TableCell align="right">

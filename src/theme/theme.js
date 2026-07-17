@@ -74,7 +74,7 @@ export function getTheme(mode = 'light') {
       MuiAppBar: {
         styleOverrides: {
           colorPrimary: {
-            backgroundImage: 'linear-gradient(135deg, #9D1C24 0%, #E63946 55%, #1D3557 130%)',
+            backgroundColor: mode === 'dark' ? '#9D1C24' : '#E63946',
           },
         },
       },

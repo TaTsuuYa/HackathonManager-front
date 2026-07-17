@@ -1,17 +1,21 @@
 import client from './client'
 
-export function listEvaluations(filters = {}) {
-  return client.get('/api/evaluations', { params: filters }).then((res) => res.data)
+export async function listEvaluations(filters = {}) {
+  const res = await client.get('/api/evaluations', { params: filters })
+  return res.data
 }
 
-export function getEvaluation(id) {
-  return client.get(`/api/evaluations/${id}`).then((res) => res.data)
+export async function getEvaluation(id) {
+  const res = await client.get(`/api/evaluations/${id}`)
+  return res.data
 }
 
-export function createEvaluation(dto) {
-  return client.post('/api/evaluations', dto).then((res) => res.data)
+export async function createEvaluation(dto) {
+  const res = await client.post('/api/evaluations', dto)
+  return res.data
 }
 
-export function deleteEvaluation(id) {
-  return client.delete(`/api/evaluations/${id}`).then((res) => res.data)
+export async function deleteEvaluation(id) {
+  const res = await client.delete(`/api/evaluations/${id}`)
+  return res.data
 }

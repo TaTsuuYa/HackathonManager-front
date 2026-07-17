@@ -1,33 +1,41 @@
 import client from './client'
 
-export function listTeams(filters = {}) {
-  return client.get('/api/teams', { params: filters }).then((res) => res.data)
+export async function listTeams(filters = {}) {
+  const res = await client.get('/api/teams', { params: filters })
+  return res.data
 }
 
-export function getTeam(id) {
-  return client.get(`/api/teams/${id}`).then((res) => res.data)
+export async function getTeam(id) {
+  const res = await client.get(`/api/teams/${id}`)
+  return res.data
 }
 
-export function createTeam(dto) {
-  return client.post('/api/teams', dto).then((res) => res.data)
+export async function createTeam(dto) {
+  const res = await client.post('/api/teams', dto)
+  return res.data
 }
 
-export function updateTeam(id, dto) {
-  return client.put(`/api/teams/${id}`, dto).then((res) => res.data)
+export async function updateTeam(id, dto) {
+  const res = await client.put(`/api/teams/${id}`, dto)
+  return res.data
 }
 
-export function deleteTeam(id) {
-  return client.delete(`/api/teams/${id}`).then((res) => res.data)
+export async function deleteTeam(id) {
+  const res = await client.delete(`/api/teams/${id}`)
+  return res.data
 }
 
-export function joinTeam(id) {
-  return client.post(`/api/teams/${id}/members`).then((res) => res.data)
+export async function joinTeam(id) {
+  const res = await client.post(`/api/teams/${id}/members`)
+  return res.data
 }
 
-export function leaveTeam(id) {
-  return client.delete(`/api/teams/${id}/members`).then((res) => res.data)
+export async function leaveTeam(id) {
+  const res = await client.delete(`/api/teams/${id}/members`)
+  return res.data
 }
 
-export function kickMember(teamId, memberId) {
-  return client.delete(`/api/teams/${teamId}/members/${memberId}`).then((res) => res.data)
+export async function kickMember(teamId, memberId) {
+  const res = await client.delete(`/api/teams/${teamId}/members/${memberId}`)
+  return res.data
 }

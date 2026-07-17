@@ -1,17 +1,21 @@
 import client from './client'
 
-export function listSubmissions(filters = {}) {
-  return client.get('/api/submissions', { params: filters }).then((res) => res.data)
+export async function listSubmissions(filters = {}) {
+  const res = await client.get('/api/submissions', { params: filters })
+  return res.data
 }
 
-export function getSubmission(id) {
-  return client.get(`/api/submissions/${id}`).then((res) => res.data)
+export async function getSubmission(id) {
+  const res = await client.get(`/api/submissions/${id}`)
+  return res.data
 }
 
-export function createSubmission(dto) {
-  return client.post('/api/submissions', dto).then((res) => res.data)
+export async function createSubmission(dto) {
+  const res = await client.post('/api/submissions', dto)
+  return res.data
 }
 
-export function deleteSubmission(id) {
-  return client.delete(`/api/submissions/${id}`).then((res) => res.data)
+export async function deleteSubmission(id) {
+  const res = await client.delete(`/api/submissions/${id}`)
+  return res.data
 }

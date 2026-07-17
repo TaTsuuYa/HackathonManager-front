@@ -1,9 +1,13 @@
 {
   "forbidden": {
-    "title": "403 — Vous n'avez pas accès à cette page"
+    "code": "403",
+    "title": "Accès refusé",
+    "message": "Vous n'avez pas la permission de voir cette page."
   },
   "notFound": {
-    "title": "Page introuvable"
+    "code": "404",
+    "title": "Page introuvable",
+    "message": "La page que vous recherchez n'existe pas ou a peut-être été déplacée."
   },
   "goHome": "Retour à l'accueil"
 }

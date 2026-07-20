@@ -1,6 +1,7 @@
 {
-  "brand": "Hackathon Manager",
-  "tagline": "Discover upcoming hackathons, form a team, and submit your project.",
+  "brand": "Hackathonia",
+  "tagline": "The land of hackathons.",
+  "participantIntro": "Discover upcoming hackathons, form a team, and submit your project.",
   "yourTeams": "Your teams",
   "noTeamsYet": "You're not part of any teams yet.",
   "yourSubmissions": "Your team's submissions",

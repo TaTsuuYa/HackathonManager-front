@@ -71,9 +71,12 @@ export default function HomePage() {
       <Typography variant="h3" gutterBottom>
         {t("home.brand")}
       </Typography>
+      <Typography variant="subtitle1" color="text.secondary" sx={{ mb: !isAdmin && !isMentor ? 1 : 4 }}>
+        {t("home.tagline")}
+      </Typography>
       {!isAdmin && !isMentor && (
         <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          {t("home.tagline")}
+          {t("home.participantIntro")}
         </Typography>
       )}
 
